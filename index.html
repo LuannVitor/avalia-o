@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>BrazilianFish — Avaliação de Colaboradores</title>
+<title>BrazilianFish — Avaliação de Desempenho</title>
 <style>
 :root{--bg:#f3f4f7;--s0:#fff;--s1:#fff;--s2:#f2f3f6;--s3:#e4e6eb;--s4:#d3d6dd;--tx:#1c2026;--tx2:#666d7a;--tx3:#8a8f99;--tx4:#c7cad1;
 --au:#b8901f;--au2:#d4af37;--au3:#8a6c10;--aub:rgba(201,162,39,.13);--aubr:rgba(201,162,39,.38);
@@ -48,10 +48,11 @@ nav{position:fixed;top:var(--hdr);left:0;bottom:0;width:var(--nav);background:va
 .btdk{background:var(--rdb);color:var(--rd);border:1px solid var(--rdbr)}.btdk:hover{background:var(--rd);color:#fff}
 .btn-xs{padding:3px 8px;font-size:11px}
 .tw{overflow-x:auto;border-radius:var(--rsm);border:1px solid var(--s3)}
-table{width:100%;border-collapse:collapse;font-size:12px;min-width:1100px}
+table{width:100%;border-collapse:collapse;font-size:12px}
+td .fi{width:100%;min-width:0;padding:6px 6px}
 thead{background:var(--s2)}
-th{padding:9px 12px;text-align:left;font-weight:700;font-size:9px;text-transform:uppercase;letter-spacing:.8px;color:var(--tx3);border-bottom:1px solid var(--s3);white-space:nowrap}
-td{padding:9px 12px;border-bottom:1px solid var(--s2);vertical-align:middle}
+th{padding:9px 8px;text-align:left;font-weight:700;font-size:9px;text-transform:uppercase;letter-spacing:.3px;color:var(--tx3);border-bottom:1px solid var(--s3);vertical-align:bottom}
+td{padding:8px;border-bottom:1px solid var(--s2);vertical-align:middle}
 tbody tr:hover td{background:var(--s2)}tbody tr:last-child td{border-bottom:none}
 .b{display:inline-flex;padding:2px 8px;border-radius:10px;font-size:10px;font-weight:700}
 .bg{background:var(--aub);color:var(--au);border:1px solid var(--aubr)}.bgr{background:var(--gnb);color:var(--gn);border:1px solid var(--gnbr)}.br{background:var(--rdb);color:var(--rd);border:1px solid var(--rdbr)}.bgy{background:var(--s2);color:var(--tx2);border:1px solid var(--s4)}.bo{background:var(--ogb);color:var(--og)}
@@ -79,11 +80,11 @@ nav{top:var(--hdr);bottom:auto;left:0;right:0;width:auto;flex-direction:row;heig
 <body>
 <header>
   <div class="h-logo">🐟 <div>Brazilian<span>Fish</span></div><i>DP Sistema</i></div>
-  <div class="bc">Avaliação › <b id="bc">Resultado</b></div>
-  <div class="uch"><div class="uav">DP</div><div><div class="unm">Departamento Pessoal</div><div class="uro">Avaliação</div></div></div>
+  <div class="bc">Avaliação de Desempenho › <b id="bc">Resultado</b></div>
+  <div class="uch"><div class="uav">DP</div><div><div class="unm">Departamento Pessoal</div><div class="uro">Avaliação de Desempenho</div></div></div>
 </header>
 <nav>
-  <div class="lbl">Avaliação</div>
+  <div class="lbl">Avaliação de Desempenho</div>
   <button class="cnav on" data-p="resultado">📊 Resultado</button>
   <div class="lbl">Dados</div>
   <button class="cnav" data-p="colaboradores">👥 Colaboradores</button>
@@ -94,7 +95,7 @@ nav{top:var(--hdr);bottom:auto;left:0;right:0;width:auto;flex-direction:row;heig
 <div class="main">
 
 <div class="page active" id="p-resultado">
-  <div class="pghdr"><div><h1>Resultado da avaliação</h1><div class="sub">Média ponderada de meta, absenteísmo, medida disciplinar, Top+ e feedback da liderança, com ranking</div></div>
+  <div class="pghdr"><div><h1>Avaliação de Desempenho</h1><div class="sub">Média ponderada de atingimento de metas, avaliação do superior imediato, absenteísmo, medidas disciplinares e avaliação de pares, com ranking</div></div>
     <div class="acts"><button class="btn btg" id="bLink">Criar link para o líder</button><button class="btn bto" id="bCsv">⬇ Gerar CSV</button></div></div>
   <div id="impRes"></div>
   <div class="kgrid" id="kpis"></div>
@@ -103,7 +104,7 @@ nav{top:var(--hdr);bottom:auto;left:0;right:0;width:auto;flex-direction:row;heig
       <div><label class="flbl">Buscar</label><input class="fi" id="q" placeholder="Nome ou matrícula"></div>
       <div><label class="flbl">Departamento</label><select id="dp"></select></div>
     </div>
-    <div class="tw"><table><thead><tr><th>#</th><th>Colaborador</th><th>Cargo</th><th>Depto</th><th>Matrícula</th><th id="h0"></th><th id="h1"></th><th id="h2"></th><th id="h3"></th><th id="h4"></th><th>Nota final</th><th>Posição</th></tr></thead><tbody id="tb"></tbody></table></div>
+    <div class="tw"><table><thead><tr><th>#</th><th>Colaborador</th><th id="h0"></th><th id="h1"></th><th id="h2"></th><th id="h3"></th><th id="h4"></th><th>Nota final</th><th>Posição</th></tr></thead><tbody id="tb"></tbody></table></div>
     <textarea id="out" style="display:none;margin-top:12px" readonly></textarea>
   </div>
 </div>
@@ -141,34 +142,30 @@ nav{top:var(--hdr);bottom:auto;left:0;right:0;width:auto;flex-direction:row;heig
 
 <div class="page" id="p-config">
   <div class="pghdr"><div><h1>Pesos e regras</h1><div class="sub">Defina quanto cada critério vale na nota final</div></div></div>
+  <style>.rg{border-collapse:collapse;width:100%;min-width:880px;font-size:12px}.rg th,.rg td{border:1px solid #9aa7b2;padding:8px;text-align:center;text-transform:none}
+.rg th,.rg .gp{background:#0b3040;color:#fff}.rg .tt{background:#83ccee;color:#000;font-size:15px}.rg .ind{text-align:left;line-height:1.5}.rg .pk{background:#f2cfee;color:#000}</style>
   <div class="card">
-    <div class="chdr"><div class="ctit"><div class="ci">⚖️</div>Pesos (%)</div><span class="mut" id="wsum"></span></div>
-    <div class="row">
-      <div class="fld"><label>Meta</label><input class="fi" type="number" id="w0" min="0"></div>
-      <div class="fld"><label>Absenteísmo</label><input class="fi" type="number" id="w1" min="0"></div>
-      <div class="fld"><label>Medida disciplinar</label><input class="fi" type="number" id="w2" min="0"></div>
-      <div class="fld"><label>Top+</label><input class="fi" type="number" id="w3" min="0"></div>
-      <div class="fld"><label>Feedback liderança</label><input class="fi" type="number" id="w4" min="0"></div>
-    </div>
+    <div class="chdr"><div class="ctit"><div class="ci">⚖️</div>Pesos e critérios</div><span class="mut" id="wsum"></span></div>
+    <div class="tw"><table class="rg"><thead><tr><th class="tt" colspan="8">Avaliação de desempenho</th></tr>
+    <tr><th>Grupo de metas</th><th>Peso total</th><th>Indicador</th><th>Peso indiv.</th><th>80%<br>Não atende</th><th>90%<br>Atende parcialmente</th><th>100%<br>Atende plenamente</th><th>110%<br>Supera</th></tr></thead><tbody>
+<tr><td class="gp">Avaliação operacional</td><td id="g0"></td><td class="ind"><b>Atingimento de metas</b><br>Rendimento, produtividade, entregas. Gestor preenche a % atingida (máximo 110%).</td><td class="pk"><input class="fi" type="number" id="w0" min="0" aria-label="Peso" style="width:64px;text-align:center"></td><td>–</td><td>–</td><td>–</td><td>–</td></tr><tr><td class="gp" rowspan="3">Avaliação comportamental</td><td id="g1" rowspan="3"></td><td class="ind"><b>Avaliação do superior imediato</b><br>Gestor preenche</td><td class="pk"><input class="fi" type="number" id="w4" min="0" aria-label="Peso" style="width:64px;text-align:center"></td><td>0</td><td>1</td><td>2</td><td>3</td></tr><tr><td class="ind"><b>Absenteísmo</b> (faltas + atestados no ano)<br>Vem do sistema. Acima de 6: 0%</td><td class="pk"><input class="fi" type="number" id="w1" min="0" aria-label="Peso" style="width:64px;text-align:center"></td><td>5 a 6</td><td>3 a 4</td><td>1 a 2</td><td>0</td></tr><tr><td class="ind"><b>Medidas disciplinares</b> (no ano)<br>Vem do sistema. Acima de 2: 0%</td><td class="pk"><input class="fi" type="number" id="w2" min="0" aria-label="Peso" style="width:64px;text-align:center"></td><td>–</td><td>2</td><td>1</td><td>0</td></tr><tr><td class="gp">Avaliação pares</td><td id="g2"></td><td class="ind"><b>Avaliação de pares</b> (Top+)<br>Vem do sistema. Acima de 15%: 0%</td><td class="pk"><input class="fi" type="number" id="w3" min="0" aria-label="Peso" style="width:64px;text-align:center"></td><td>–</td><td>10% a 15%</td><td>5% a 10%</td><td>até 5%</td></tr>
+    </tbody></table></div>
   </div>
   <div class="card">
-    <div class="chdr"><div class="ctit"><div class="ci">✂️</div>Descontos e período</div></div>
+    <div class="chdr"><div class="ctit"><div class="ci">📅</div>Período das ocorrências</div></div>
     <div class="row">
-      <div class="fld"><label>Pontos por falta</label><input class="fi" type="number" id="pf" min="0" step="0.1"></div>
-      <div class="fld"><label>Pontos por atestado</label><input class="fi" type="number" id="pa" min="0" step="0.1"></div>
-      <div class="fld"><label>Pontos por medida disciplinar</label><input class="fi" type="number" id="pm" min="0" step="0.1"></div>
       <div class="fld"><label>Período de</label><input class="fi" type="date" id="dFrom"></div>
       <div class="fld"><label>até</label><input class="fi" type="date" id="dTo"></div>
     </div>
-    <div class="mut" style="margin-top:8px">Absenteísmo = faltas + atestados do histórico; cada um tira pontos da nota (que começa em 10). Cada medida disciplinar importada em Ocorrências também tira pontos. A meta em % vira nota dividindo por 10; Top+ e feedback da liderança são notas de 0 a 10.</div>
+    <div class="mut" style="margin-top:8px">As faixas são anuais: escolha um período de um ano. Em branco, conta todo o histórico.</div>
   </div>
 </div>
 </div>
 <div id="toast"></div>
 <script>
-var S={emps:[],hist:[],cfg:{w:[50,15,15,20,0],pf:1,pa:0.5,pm:1,from:"",to:""}},open={};
+var S={emps:[],hist:[],cfg:{w:[50,10,10,10,20],from:"",to:""}},open={};
 var $=function(i){return document.getElementById(i)};
-function load(){try{var r=localStorage.getItem("avbf");if(r){var o=JSON.parse(r);if(o&&o.emps){S=o;if(!S.cfg.w||S.cfg.w.length<5){S.cfg.w=[50,15,15,20,0]}if(S.cfg.pm==null)S.cfg.pm=1}}}catch(e){}}
+function load(){try{var r=localStorage.getItem("avbf");if(r){var o=JSON.parse(r);if(o&&o.emps){S=o;if(!S.cfg.w||S.cfg.w.length<5||String(S.cfg.w)==="50,15,15,20,0"){S.cfg.w=[50,10,10,10,20]}}}}catch(e){}}
 function save(){try{localStorage.setItem("avbf",JSON.stringify(S))}catch(e){}}
 function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function norm(s){return String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim()}
@@ -200,14 +197,20 @@ function mine(e){var a=pdate(S.cfg.from),b=pdate(S.cfg.to),L=HM[S.emps.indexOf(e
 function cl(x){return Math.max(0,Math.min(10,x))}
 function num(v){var n=parseFloat(String(v).replace(",","."));return isNaN(n)?0:n}
 function filled(v){return v!==""&&v!=null}
-function calc(e){var hs=mine(e),f=hs.filter(function(h){return h.tipo==="falta"}).length,a=hs.filter(function(h){return h.tipo==="atestado"}).length,m=hs.filter(function(h){return h.tipo==="medida"}).length,w=S.cfg.w,c=S.cfg,sw=w[0]+w[1]+w[2]+w[3]+w[4];
-  var s=[cl(num(e.perf)/10),cl(10-f*c.pf-a*c.pa),cl(10-m*c.pm),cl(num(e.top)),cl(num(e.fb))];
-  var fin=sw?s.reduce(function(t,v,i){return t+v*w[i]},0)/sw:0;
-  return{f:f,a:a,m:m,ready:filled(e.perf)&&(!w[3]||filled(e.top))&&(!w[4]||filled(e.fb)),fin:fin}}
-function badge(n){return n>=8?"bgr":n>=6?"bg":"br"}
+function nivel(v){return /^[0-3]$/.test(String(v))}
+function fAbs(n){return n===0?1.1:n<=2?1:n<=4?0.9:n<=6?0.8:0}
+function fMed(n){return n===0?1.1:n===1?1:n===2?0.9:0}
+function fPar(p){return p<=5?1.1:p<=10?1:p<=15?0.9:0}
+function calc(e){var hs=mine(e),t=function(k){return hs.filter(function(h){return h.tipo===k}).length},f=t("falta"),a=t("atestado"),m=t("medida"),w=S.cfg.w,sw=w[0]+w[1]+w[2]+w[3]+w[4];
+  var s=[filled(e.perf)?Math.max(0,Math.min(110,num(e.perf)))/100:0,fAbs(f+a),fMed(m),filled(e.tp)?fPar(num(e.tp)):0,nivel(e.fb)?0.8+0.1*Number(e.fb):0];
+  var fin=sw?s.reduce(function(t,v,i){return t+v*w[i]},0)/sw*100:0;
+  return{f:f,a:a,m:m,ready:filled(e.perf)&&(!w[3]||filled(e.tp))&&(!w[4]||nivel(e.fb)),fin:fin}}
+function badge(n){return n>=100?"bgr":n>=90?"bg":"br"}
+function sel(v,attr){return "<select class='fi' "+attr+"><option value=''>–</option>"+["0 Não atende","1 Atende parcialmente","2 Atende plenamente","3 Supera"].map(function(t,i){return "<option value='"+i+"'"+(String(v)===String(i)?" selected":"")+">"+t+"</option>"}).join("")+"</select>"}
 function render(){buildHM();
   var w=S.cfg.w,tot=w[0]+w[1]+w[2]+w[3]+w[4];$("wsum").textContent="Soma: "+tot+"%"+(tot!==100?" (a nota é normalizada)":"");
-  ["Meta %","Absenteísmo","Medida disciplinar","Top+ 0-10","Feedback liderança 0-10"].forEach(function(n,i){$("h"+i).textContent=n+" ("+w[i]+"%)"});
+  $("g0").textContent=w[0]+"%";$("g1").textContent=(w[4]+w[1]+w[2])+"%";$("g2").textContent=w[3]+"%";
+  ["Atingimento de metas %","Absenteísmo (ausências)","Medidas disciplinares","Avaliação de pares (top %)","Avaliação do superior imediato"].forEach(function(n,i){$("h"+i).textContent=n+" ("+w[i]+"%)"});
   var rows=S.emps.map(function(e,i){return{e:e,i:i,c:calc(e)}});
   var rk=rows.filter(function(r){return r.c.ready}).sort(function(a,b){return b.c.fin-a.c.fin});rk.forEach(function(r,j){r.pos=j+1});
   var deps=[];S.emps.forEach(function(e){if(e.depto&&deps.indexOf(e.depto)<0)deps.push(e.depto)});
@@ -217,14 +220,14 @@ function render(){buildHM();
    .map(function(k){return"<div class='kpi'><div class='kico' style='background:"+k[3]+"'>"+k[0]+"</div><div><div class='kn'>"+k[1]+"</div><div class='kl'>"+k[2]+"</div></div></div>"}).join("");
   var q=norm($("q").value),dv=$("dp").value,h="";
   rows.forEach(function(r){var e=r.e,c=r.c,i=r.i;if(q&&norm(e.nome+" "+e.mat).indexOf(q)<0)return;if(dv&&e.depto!==dv)return;
-    h+="<tr><td class='mut'>"+(i+1)+"</td><td><b>"+esc(e.nome)+"</b>"+(e.com?"<div class='mut'>"+esc(e.lider)+": "+esc(e.com)+"</div>":"")+"</td><td>"+esc(e.cargo)+"</td><td>"+esc(e.depto)+"</td><td>"+esc(e.mat)+"</td>"
+    h+="<tr><td class='mut'>"+(i+1)+"</td><td><b>"+esc(e.nome)+"</b>"+"<div class='mut'>"+esc(e.cargo)+" · "+esc(e.depto)+" · "+esc(e.mat)+"</div>"+(e.com?"<div class='mut'>👍 "+esc(e.com)+"</div>":"")+(e.at?"<div class='mut'>⚠️ "+esc(e.at)+"</div>":"")+"</td>"
     +"<td><input class='fi' type='number' step='0.1' min='0' data-i='"+i+"' data-f='perf' value='"+esc(e.perf)+"'></td>"
     +"<td class='tc'><span class='b "+(c.f?"br":c.a?"bo":"bgy")+"'>"+(c.f+c.a)+"</span><div class='mut'>F "+c.f+" · A "+c.a+"</div></td>"
     +"<td class='tc'><span class='b "+(c.m?"bg":"bgy")+"'>"+c.m+"</span></td>"
-    +"<td><input class='fi' type='number' step='0.1' min='0' max='10' data-i='"+i+"' data-f='top' value='"+esc(e.top)+"'></td>"
-    +"<td><input class='fi' type='number' step='0.1' min='0' max='10' data-i='"+i+"' data-f='fb' value='"+esc(e.fb)+"'></td>"
+    +"<td><input class='fi' type='number' step='0.1' min='0' max='100' data-i='"+i+"' data-f='tp' value='"+esc(e.tp)+"'></td>"
+    +"<td>"+sel(e.fb,"data-i='"+i+"' data-f='fb'")+"</td>"
     +"<td>"+(c.ready?"<span class='b "+badge(c.fin)+"'>"+c.fin.toFixed(2)+"</span>":"<span class='mut'>–</span>")+"</td><td>"+(r.pos?"<span class='b "+(r.pos<=3?"bg":"bgy")+"'>"+r.pos+"º</span>":"<span class='mut'>–</span>")+"</td></tr>"});
-  $("tb").innerHTML=h||"<tr><td colspan='12' class='mut tc' style='padding:24px'>Nenhum colaborador. Importe a lista em “Colaboradores”.</td></tr>";
+  $("tb").innerHTML=h||"<tr><td colspan='9' class='mut tc' style='padding:24px'>Nenhum colaborador. Importe a lista em “Colaboradores”.</td></tr>";
   $("nEmp").textContent=S.emps.length+" no total";
   $("tEmpList").innerHTML=S.emps.map(function(e,i){return"<tr><td><input class='fi' style='width:100%' data-n='"+i+"' value='"+esc(e.nome)+"'></td><td>"+esc(e.cargo)+"</td><td>"+esc(e.depto)+"</td><td>"+esc(e.filial)+"</td><td>"+esc(e.mat)+"</td><td><button class='btn btdk btn-xs' data-x='"+i+"'>Excluir</button></td></tr>"}).join("")||"<tr><td colspan='6' class='mut tc' style='padding:18px'>Vazio</td></tr>";
   $("nHist").textContent=S.hist.length+" ocorrência(s)";
@@ -318,11 +321,11 @@ function go(p){if(p!=="resultado")$("impRes").innerHTML="";document.querySelecto
   document.querySelectorAll(".cnav").forEach(function(b){b.classList.toggle("on",b.dataset.p===p)});
   var b=document.querySelector(".cnav[data-p='"+p+"']");if(b)$("bc").textContent=b.textContent.replace(/^\S+\s/,"")}
 function pageFromHash(){var p=(location.hash||"").slice(1);return document.getElementById("p-"+p)?p:"resultado"}
-function setCfg(){var c=S.cfg;[0,1,2,3,4].forEach(function(i){c.w[i]=parseFloat($("w"+i).value)||0});c.pm=parseFloat($("pm").value)||0;c.pf=parseFloat($("pf").value)||0;c.pa=parseFloat($("pa").value)||0;c.from=$("dFrom").value;c.to=$("dTo").value;save();render()}
+function setCfg(){var c=S.cfg;[0,1,2,3,4].forEach(function(i){c.w[i]=parseFloat($("w"+i).value)||0});c.from=$("dFrom").value;c.to=$("dTo").value;save();render()}
 function fileTo(b,i,t){$(b).onclick=function(){$(i).click()};$(i).onchange=function(ev){var f=ev.target.files[0];if(!f)return;var r=new FileReader(),x=/\.xlsx?$/i.test(f.name);r.onload=function(){var v=r.result;if(x){if(typeof XLSX==="undefined")return toast("Biblioteca de Excel não carregou.",1);var wb=XLSX.read(v,{type:"array"});v=XLSX.utils.sheet_to_csv(wb.Sheets[wb.SheetNames[0]],{FS:";",dateNF:"dd/mm/yyyy"})}$(t).value=v;toast("Arquivo carregado. Clique em Importar.")};if(x)r.readAsArrayBuffer(f);else r.readAsText(f,"utf-8")}}
 function init(){
-  load();var c=S.cfg;[0,1,2,3,4].forEach(function(i){$("w"+i).value=c.w[i]});$("pm").value=c.pm;$("pf").value=c.pf;$("pa").value=c.pa;$("dFrom").value=c.from;$("dTo").value=c.to;
-  ["w0","w1","w2","w3","w4","pf","pa","pm","dFrom","dTo"].forEach(function(id){$(id).addEventListener("input",setCfg)});
+  load();var c=S.cfg;[0,1,2,3,4].forEach(function(i){$("w"+i).value=c.w[i]});$("dFrom").value=c.from;$("dTo").value=c.to;
+  ["w0","w1","w2","w3","w4","dFrom","dTo"].forEach(function(id){$(id).addEventListener("input",setCfg)});
   $("q").addEventListener("input",render);$("dp").addEventListener("change",render);
   document.querySelectorAll(".cnav").forEach(function(b){b.onclick=function(){location.hash=b.dataset.p}});
   window.addEventListener("hashchange",function(){go(pageFromHash())});go(pageFromHash());
@@ -333,11 +336,11 @@ function init(){
   $("bClrH").onclick=function(){if(confirm("Apagar todas as ocorrências importadas?")){S.hist=[];save();render();toast("Ocorrências apagadas.")}};
   $("bAdd").onclick=function(){S.emps.push({nome:"Novo colaborador",depto:"",mat:"",perf:"",top:""});save();render()};
   $("bClr").onclick=function(){if(confirm("Apagar colaboradores e histórico?")){S.emps=[];S.hist=[];save();render();toast("Dados apagados.")}};
-  $("bCsv").onclick=function(){var l=["Posição;Nome;Cargo;Depto;Matrícula;Meta %;Absenteísmo (faltas+atestados);Medida disciplinar;Top+;Feedback liderança;Nota final"];
-    S.emps.map(function(e){return{e:e,c:calc(e)}}).sort(function(a,b){return b.c.fin-a.c.fin}).forEach(function(r,j){l.push([j+1,r.e.nome,r.e.cargo,r.e.depto,r.e.mat,r.e.perf,r.c.f+r.c.a,r.c.m,r.e.top,r.e.fb,r.c.fin.toFixed(2).replace(".",",")].join(";"))});
+  $("bCsv").onclick=function(){var l=["Posição;Nome;Cargo;Depto;Matrícula;Atingimento de metas %;Absenteísmo (ausências);Medidas disciplinares;Avaliação de pares (top %);Avaliação do superior imediato (0-3);Nota final"];
+    S.emps.map(function(e){return{e:e,c:calc(e)}}).sort(function(a,b){return b.c.fin-a.c.fin}).forEach(function(r,j){l.push([j+1,r.e.nome,r.e.cargo,r.e.depto,r.e.mat,r.e.perf,r.c.f+r.c.a,r.c.m,r.e.tp,r.e.fb,r.c.fin.toFixed(2).replace(".",",")].join(";"))});
     var o=$("out");o.style.display="block";o.value=l.join("\n");o.select();toast("CSV gerado abaixo da tabela. Copie e cole no Excel.")};
   $("tb").addEventListener("input",function(ev){var t=ev.target;if(!t.dataset.f)return;S.emps[+t.dataset.i][t.dataset.f]=t.value;save();render();
-    var el=document.querySelector("#tb input[data-i='"+t.dataset.i+"'][data-f='"+t.dataset.f+"']");if(el){el.focus();var v=el.value;el.value="";el.value=v}});
+    var el=document.querySelector("#tb input[data-i='"+t.dataset.i+"'][data-f='"+t.dataset.f+"']");if(el){el.focus();if(el.tagName==="INPUT"){var v=el.value;el.value="";el.value=v}}});
   $("tEmpList").addEventListener("change",function(ev){var t=ev.target;if(t.dataset.n!==undefined){S.emps[+t.dataset.n].nome=t.value;save();render()}});
   $("tEmpList").addEventListener("click",function(ev){var x=ev.target.dataset.x;if(x!==undefined){S.emps.splice(+x,1);save();render()}});
   $("tHistList").addEventListener("click",function(ev){var x=ev.target.dataset.hx;if(x!==undefined){S.hist.splice(+x,1);save();render()}});
@@ -348,6 +351,10 @@ function init(){
 var SB_URL="https://usrftsxjqtdznzumfyti.supabase.co",SB_KEY="sb_publishable_vsHFqDDzYiwpHsEh7KGQ9Q_rWAOeU4v";
 function rpc(f,b){return fetch(SB_URL+"/rest/v1/rpc/"+f,{method:"POST",headers:{apikey:SB_KEY,"Content-Type":"application/json"},body:JSON.stringify(b)}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()})}
 function ref(e){return String(e.mat||e.nome)}
+function copiar(u){
+  if(navigator.clipboard&&window.isSecureContext)return navigator.clipboard.writeText(u);
+  return new Promise(function(ok,no){var t=document.createElement("textarea");t.value=u;t.style.cssText="position:fixed;opacity:0";document.body.appendChild(t);t.select();
+    var r=false;try{r=document.execCommand("copy")}catch(x){}document.body.removeChild(t);r?ok():no()})}
 function criarLink(){
   if(location.protocol==="file:")return toast("Publique o sistema na internet antes de criar o link.",1);
   buildHM();var dv=$("dp").value,l=S.emps.filter(function(e){return!dv||e.depto===dv});
@@ -355,23 +362,26 @@ function criarLink(){
   rpc("criar_rodada",{itens:l.map(function(e){var c=calc(e),h=mine(e),f=h.filter(function(x){return x.tipo==="falta"}).length;
     return{ref:ref(e),nome:e.nome,cargo:e.cargo||"",depto:e.depto||"",faltas:f,atestados:c.a,medidas:c.m}})})
   .then(function(k){S.rounds=(S.rounds||[]).concat([{admin:k.admin,lider:k.lider}]);save();
-    var u=location.href.split(/[?#]/)[0]+"?lider="+k.lider,o=$("out");o.style.display="block";o.value=u;o.select();
-    toast("Link criado. Copie abaixo da tabela e envie ao líder.")})
+    var u=location.href.split(/[?#]/)[0]+"?lider="+k.lider;
+    copiar(u).then(function(){toast("Link copiado! É só colar e enviar ao líder.")}).catch(function(){window.prompt("Copie o link e envie ao líder:",u)})})
   .catch(function(){toast("Não foi possível criar o link. Verifique a conexão.",1)})}
 function buscar(){
   if(document.activeElement&&document.activeElement.dataset.f)return;
   (S.rounds||[]).forEach(function(r){rpc("respostas",{k:r.admin}).then(function(L){var n=0;
     L.forEach(function(a){var e=S.emps.filter(function(x){return ref(x)===a.ref})[0];
       if(!e||e.env===a.enviado_em||(e.env&&new Date(a.enviado_em)<new Date(e.env)))return;
-      ["perf","top","fb"].forEach(function(f){if(a[f]!=null)e[f]=String(a[f])});e.com=a.comentario;e.lider=a.lider;e.env=a.enviado_em;n++});
+      ["perf","fb"].forEach(function(f){if(a[f]!=null)e[f]=String(a[f])});e.com=a.comentario;e.at=a.atencao;e.lider=a.lider;e.env=a.enviado_em;n++});
     if(n){save();render();toast(n+" avaliação(ões) recebida(s) do líder.")}}).catch(function(){})})}
 function telaLider(k){
-  document.body.innerHTML="<div style='max-width:720px;margin:0 auto;padding:20px'><h1>Avaliação da equipe</h1><p class='mut'>Preencha os campos e o feedback. Faltas e medidas já vêm do sistema.</p><label class='flbl'>Seu nome</label><input class='fi' id='ln' style='width:100%'><div id='ll'>Carregando…</div><button class='btn btg' id='le' style='display:none;margin-top:14px'>Enviar avaliação</button></div><div id='toast'></div>";
+  document.body.innerHTML="<div style='max-width:720px;margin:0 auto;padding:20px'><h1>Avaliação de desempenho</h1><p class='mut'>Preencha as avaliações e os feedbacks. Faltas, atestados e medidas já vêm do sistema.</p><label class='flbl'>Preenchido por</label><input class='fi' id='ln' style='width:100%'><div style='position:sticky;top:0;background:"+getComputedStyle(document.body).backgroundColor+";z-index:5;padding:10px 0'><label class='flbl'>Pesquisar colaborador</label><input class='fi' id='lq' type='search' style='width:100%' placeholder='Nome, matrícula ou cargo'><div class='mut' id='lc' style='margin-top:4px'></div></div><div id='ll'>Carregando…</div><button class='btn btg' id='le' style='display:none;margin-top:14px'>Enviar avaliação</button></div><div id='toast'></div>";
   rpc("ver_rodada",{k:k}).then(function(L){
     if(!L.length){$("ll").textContent="Link inválido. Peça um novo link ao RH.";return}
     var cp=function(f,t,max,v){return"<div><label class='flbl'>"+t+"</label><input class='fi' style='width:100%' type='number' step='0.1' min='0' max='"+max+"' data-k='"+f+"' value='"+esc(v)+"'></div>"};
-    $("ll").innerHTML=L.map(function(a){return"<div class='card' style='margin-top:12px;padding:14px' data-r='"+esc(a.ref).replace(/'/g,"&#39;")+"'><b>"+esc(a.nome)+"</b><div class='mut'>"+esc(a.cargo)+" · Faltas "+a.faltas+" · Atestados "+a.atestados+" · Medidas "+a.medidas+"</div><div style='display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0'>"+cp("perf","Meta %",1000,a.perf)+cp("top","Top+ (0-10)",10,a.top)+cp("fb","Nota (0-10)",10,a.fb)+"</div><label class='flbl'>Feedback</label><textarea class='fi' data-k='comentario' style='width:100%;min-height:70px'>"+esc(a.comentario)+"</textarea></div>"}).join("");
+    $("ll").innerHTML=L.map(function(a){return"<div class='card' style='margin-top:12px;padding:14px' data-r='"+esc(a.ref).replace(/'/g,"&#39;")+"'><b>"+esc(a.nome)+"</b><div class='mut'>"+esc(a.cargo)+" · Faltas "+a.faltas+" · Atestados "+a.atestados+" · Medidas "+a.medidas+"</div><div style='display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:10px 0'>"+cp("perf","Atingimento de metas (%)",1000,a.perf)+"<div><label class='flbl'>Avaliação do superior imediato</label>"+sel(a.fb,"data-k='fb' style='width:100%'")+"</div>"+"</div><label class='flbl'>Feedback - pontos positivos</label><textarea class='fi' data-k='comentario' style='width:100%;min-height:70px'>"+esc(a.comentario)+"</textarea><label class='flbl' style='margin-top:8px;display:block'>Feedback - pontos de atenção</label><textarea class='fi' data-k='atencao' style='width:100%;min-height:70px'>"+esc(a.atencao)+"</textarea></div>"}).join("");
     $("le").style.display="";
+    var cards=document.querySelectorAll("#ll [data-r]");
+    $("lq").oninput=function(){var q=norm(this.value),n=0;[].forEach.call(cards,function(c,i){var a=L[i],ok=norm([a.nome,a.ref,a.cargo,a.depto].join(" ")).indexOf(q)>-1;c.style.display=ok?"":"none";if(ok)n++});$("lc").textContent=n+" de "+L.length+" colaborador(es)"};
+    $("lq").oninput();
     $("le").onclick=function(){
       var quem=$("ln").value.trim();if(!quem)return toast("Informe seu nome.",1);
       var bad=[].some.call(document.querySelectorAll("#ll input"),function(i){return!i.validity.valid&&!i.validity.stepMismatch});
