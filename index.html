@@ -178,7 +178,7 @@ nav{top:var(--hdr);bottom:auto;left:0;right:0;width:auto;flex-direction:row;heig
   <div class="pghdr"><div><h1>Acessos</h1><div class="sub">Libere pessoas por senha. Cada uma vê apenas os setores e as telas que você marcar. Você tem acesso total.</div></div>
     <div class="acts"><button class="btn bto" id="bCopSite">🔗 Copiar endereço do sistema</button><button class="btn bto" id="bSair">Sair deste computador</button></div></div>
   <div class="kgrid" id="axK"></div>
-  <div class="card"><div class="chdr"><div class="ctit"><div class="ci">➕</div>Liberar novo acesso</div></div>
+  <div class="card"><div class="chdr"><div class="ctit"><div class="ci">➕</div><span id="aTit">Liberar novo acesso</span></div></div>
     <div class="ax-form">
       <div>
         <div class="fld"><label>Nome da pessoa</label><input class="fi" id="aNome" placeholder="Ex.: Maria Souza" style="width:100%"></div>
@@ -195,7 +195,7 @@ nav{top:var(--hdr);bottom:auto;left:0;right:0;width:auto;flex-direction:row;heig
         <div style="margin-top:8px"><button type="button" class="btn bto btn-xs" id="aTodos">Marcar os visíveis</button><button type="button" class="btn bto btn-xs" id="aNenhum">Limpar seleção</button></div>
       </div>
     </div>
-    <div class="ax-foot"><button class="btn btg" id="bAcesso" style="margin:0">Liberar acesso</button></div>
+    <div class="ax-foot"><button class="btn bto" id="bCancEd" style="margin:0 8px 0 0;display:none">Cancelar edição</button><button class="btn btg" id="bAcesso" style="margin:0">Liberar acesso</button></div>
   </div>
   <div id="aOk"></div>
   <div class="card"><div class="chdr"><div class="ctit"><div class="ci">🔑</div>Acessos liberados</div></div><div id="lkList" class="mut">Carregando…</div></div>
@@ -446,7 +446,7 @@ function entrada(o){return new Promise(function(ok){
     d.remove();ok(p.value)}})}
 
 /* ---------- administrador: acesso total, dados na nuvem ---------- */
-var PW=null,tPush=null,_save=save,_render=render,ACC=[],SEL={},ULT="";
+var PW=null,tPush=null,_save=save,_render=render,ACC=[],SEL={},ULT="",EDIT=null;
 save=function(){_save();agendar()};
 render=function(){_render();desenharSetores();axKpis()};
 function agendar(ms){clearTimeout(tPush);if(PW)tPush=setTimeout(empurrar,ms==null?1500:ms)}
@@ -486,23 +486,30 @@ function desenharSetores(){var l=$("aDeps");if(!l)return;var q=norm($("aBusca").
 function chips(L,max){var h=L.slice(0,max).map(function(x){return`<span class="b bgy">${esc(x)}</span>`}).join("");return`<div class="ax-chips">${h}${L.length>max?`<span class="b bg" title="${esc(L.slice(max).join(", "))}">+${L.length-max}</span>`:""}</div>`}
 var NP={colaboradores:"Colaboradores",ocorrencias:"Ocorrências"};
 function mostrarAcessos(L){ACC=L||[];axKpis();
-  $("lkList").innerHTML=ACC.length?`<div class="tw"><table><thead><tr><th>Pessoa</th><th>Setores liberados</th><th>Telas</th><th></th></tr></thead><tbody>${ACC.map(function(a){return`<tr><td><div class="ax-who"><div class="ax-av">${esc(ini(a.nome))}</div><div><b>${esc(a.nome)}</b><div class="mut">desde ${a.criado?new Date(a.criado).toLocaleDateString("pt-BR"):"–"}</div></div></div></td><td>${chips(a.deptos,2)}</td><td>${chips(["Avaliação"].concat(a.paginas.map(function(p){return NP[p]})),3)}</td><td style="white-space:nowrap;text-align:right"><button class="btn bto btn-xs" data-cv="${a.id}">Copiar convite</button><button class="btn btdk btn-xs" data-rv="${a.id}">Revogar</button></td></tr>`}).join("")}</tbody></table></div>`:`<div class="mut" style="padding:6px 0">Nenhuma pessoa liberada ainda. Preencha o formulário acima para criar o primeiro acesso.</div>`}
+  $("lkList").innerHTML=ACC.length?`<div class="tw"><table><thead><tr><th>Pessoa</th><th>Setores liberados</th><th>Telas</th><th></th></tr></thead><tbody>${ACC.map(function(a){return`<tr><td><div class="ax-who"><div class="ax-av">${esc(ini(a.nome))}</div><div><b>${esc(a.nome)}</b><div class="mut">desde ${a.criado?new Date(a.criado).toLocaleDateString("pt-BR"):"–"}</div></div></div></td><td>${chips(a.deptos,2)}</td><td>${chips(["Avaliação"].concat(a.paginas.map(function(p){return NP[p]})),3)}</td><td style="white-space:nowrap;text-align:right"><button class="btn bto btn-xs" data-ed="${a.id}">Editar</button><button class="btn bto btn-xs" data-cv="${a.id}">Copiar convite</button><button class="btn btdk btn-xs" data-rv="${a.id}">Revogar</button></td></tr>`}).join("")}</tbody></table></div>`:`<div class="mut" style="padding:6px 0">Nenhuma pessoa liberada ainda. Preencha o formulário acima para criar o primeiro acesso.</div>`}
 function gerarSenha(){var c="abcdefghjkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789",a=new Uint32Array(8);crypto.getRandomValues(a);return[].map.call(a,function(x){return c[x%c.length]}).join("")}
 async function criarAcesso(){
   if(!PW)return toast("Entre como administrador (recarregue a página).",1);
   var nome=$("aNome").value.trim(),senha=$("aSenha").value,deps=Object.keys(SEL),pg=[];
   if($("aCol").checked)pg.push("colaboradores");if($("aOco").checked)pg.push("ocorrencias");
-  if(!nome)return toast("Informe o nome da pessoa.",1);if(senha.length<6)return toast("A senha precisa de ao menos 6 caracteres.",1);if(!deps.length)return toast("Marque ao menos um setor.",1);
+  if(!nome)return toast("Informe o nome da pessoa.",1);if((!EDIT||senha)&&senha.length<6)return toast("A senha precisa de ao menos 6 caracteres.",1);if(!deps.length)return toast("Marque ao menos um setor.",1);
   var b=$("bAcesso");b.disabled=true;
-  try{clearTimeout(tPush);await empurrar();var r=await rpc("admin_acesso_criar",{p_senha:PW,p_nome:nome,p_nova:senha,p_deptos:deps,p_paginas:pg});
-    if(r.erro)return toast(r.erro==="repetida"?"Essa senha já é usada por outra pessoa. Escolha outra.":"Não foi possível liberar o acesso.",1);
+  try{clearTimeout(tPush);await empurrar();var ed=EDIT,r=ed?await rpc("admin_acesso_editar",{p_senha:PW,p_id:ed,p_nome:nome,p_nova:senha,p_deptos:deps,p_paginas:pg}):await rpc("admin_acesso_criar",{p_senha:PW,p_nome:nome,p_nova:senha,p_deptos:deps,p_paginas:pg});
+    if(r.erro)return toast(r.erro==="repetida"?"Essa senha já é usada por outra pessoa. Escolha outra.":"Não foi possível salvar o acesso.",1);
     mostrarAcessos(r.acessos);
+    if(ed){sairEdicao();return toast("Acesso de "+nome+" atualizado."+(senha?" A senha foi trocada: avise a pessoa.":""))}
     ULT=`Olá, ${nome}! Segue seu acesso ao sistema de Avaliação de Desempenho.\n\nEndereço: ${site()}\nSenha: ${senha}\nSetor(es): ${deps.join(", ")}\n\nPor segurança, não compartilhe sua senha.`;
     $("aOk").innerHTML=`<div class="ax-ok"><b>✅ Acesso liberado para ${esc(nome)}</b><div class="mut">Esta é a única vez que a senha aparece. Copie a mensagem e envie à pessoa.</div><pre>${esc(ULT)}</pre><button class="btn btg" id="aCopMsg">Copiar mensagem</button></div>`;
     $("aNome").value="";$("aSenha").value="";SEL={};$("aCol").checked=$("aOco").checked=false;desenharSetores()}
   catch(e){toast("Falha ao liberar o acesso. Verifique a conexão.",1)}finally{b.disabled=false}}
+function sairEdicao(){EDIT=null;$("aNome").value="";$("aSenha").value="";$("aSenha").placeholder="Mínimo 6 caracteres";SEL={};$("aCol").checked=$("aOco").checked=false;
+  $("aTit").textContent="Liberar novo acesso";$("bAcesso").textContent="Liberar acesso";$("bCancEd").style.display="none";desenharSetores()}
+function editarAcesso(a){EDIT=a.id;$("aOk").innerHTML="";$("aNome").value=a.nome;$("aSenha").value="";$("aSenha").placeholder="Deixe em branco para manter a senha";
+  SEL={};a.deptos.forEach(function(d){SEL[d]=1});$("aCol").checked=a.paginas.indexOf("colaboradores")>-1;$("aOco").checked=a.paginas.indexOf("ocorrencias")>-1;
+  $("aTit").textContent="Editar acesso de "+a.nome;$("bAcesso").textContent="Salvar alterações";$("bCancEd").style.display="";$("aBusca").value="";desenharSetores();
+  $("aNome").scrollIntoView({behavior:"smooth",block:"center"})}
 function ligarAdmin(){
-  $("bLink").onclick=function(){location.hash="acessos"};$("bAcesso").onclick=criarAcesso;$("bSair").onclick=sair;
+  $("bLink").onclick=function(){location.hash="acessos"};$("bAcesso").onclick=criarAcesso;$("bCancEd").onclick=sairEdicao;$("bSair").onclick=sair;
   $("bCopSite").onclick=function(){copiar(site(),"Endereço copiado!")};
   $("aGer").onclick=function(){$("aSenha").value=gerarSenha()};$("aBusca").oninput=desenharSetores;
   $("aDeps").onchange=function(ev){var d=ev.target.dataset.d;if(d===undefined)return;if(ev.target.checked)SEL[d]=1;else delete SEL[d];$("aCnt").textContent=Object.keys(SEL).length+" selecionado(s)"};
@@ -510,6 +517,7 @@ function ligarAdmin(){
   $("aNenhum").onclick=function(){SEL={};desenharSetores()};
   $("aOk").onclick=function(ev){if(ev.target.id==="aCopMsg")copiar(ULT,"Mensagem copiada! Cole no WhatsApp ou e-mail.")};
   $("lkList").onclick=async function(ev){var t=ev.target.dataset,a;
+    if(t.ed){editarAcesso(ACC.filter(function(x){return x.id===t.ed})[0]);return}
     if(t.cv){a=ACC.filter(function(x){return x.id===t.cv})[0];copiar(`Olá, ${a.nome}! Acesse o sistema de Avaliação de Desempenho: ${site()}\nUse a senha que o administrador informou.`,"Convite copiado!")}
     if(t.rv&&confirm("Revogar este acesso? A pessoa perde a entrada na hora.")){try{var d=await rpc("admin_acesso_revogar",{p_senha:PW,p_id:t.rv});if(!d.erro){mostrarAcessos(d.acessos);toast("Acesso revogado.")}}catch(e){toast("Falha ao revogar.",1)}}};
   desenharSetores();axKpis()}
@@ -646,7 +654,5 @@ inicio();
 </script>
 </body>
 </html>
-</body>
-</html>.
 </body>
 </html>.
