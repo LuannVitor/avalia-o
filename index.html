@@ -138,7 +138,7 @@ nav{top:var(--hdr);bottom:auto;left:0;right:0;width:auto;flex-direction:row;heig
       <div><label class="flbl">Buscar</label><input class="fi" id="q" placeholder="Nome ou matrícula"></div>
       <div><label class="flbl">Departamento</label><select id="dp"></select></div>
     </div>
-    <div class="tw"><table><thead><tr><th>#</th><th>Colaborador</th><th id="h0"></th><th id="h1"></th><th id="h2"></th><th id="h3"></th><th id="h4"></th><th>Nota final</th><th>Posição</th></tr></thead><tbody id="tb"></tbody></table></div>
+    <div class="tw"><table><thead><tr><th>#</th><th>Colaborador</th><th id="h0"></th><th id="h1"></th><th>Atestado</th><th id="h2"></th><th id="h3"></th><th id="h4"></th><th>Nota final</th><th>Posição</th></tr></thead><tbody id="tb"></tbody></table></div>
     <textarea id="out" style="display:none;margin-top:12px" readonly></textarea>
   </div>
 </div>
@@ -283,11 +283,12 @@ function render(){buildHM();
     h+="<tr><td class='mut'>"+(i+1)+"</td><td><b>"+esc(e.nome)+"</b>"+"<div class='mut'>"+esc(e.cargo)+" · "+esc(e.depto)+" · "+esc(e.mat)+"</div>"+(e.com?"<div class='mut'>👍 "+esc(e.com)+"</div>":"")+(e.at?"<div class='mut'>⚠️ "+esc(e.at)+"</div>":"")+(e.com||e.at?"<button class='btn bto btn-xs' data-pr='"+i+"'>🖨 Imprimir feedback</button>":"")+"</td>"
     +"<td><input class='fi' type='number' step='0.1' min='0' data-i='"+i+"' data-f='perf' value='"+esc(e.perf)+"'></td>"
     +"<td class='tc'><span class='b "+(c.f?"br":c.a?"bo":"bgy")+"'>"+(c.f+c.a)+"</span><div class='mut'>F "+c.f+" · A "+c.a+"</div></td>"
+    +"<td class='tc'><span class='b "+(c.a?"bo":"bgy")+"'>"+c.a+"</span></td>"
     +"<td class='tc'><span class='b "+(c.m?"bg":"bgy")+"'>"+c.m+"</span></td>"
     +"<td><input class='fi' type='number' step='0.1' min='0' max='100' data-i='"+i+"' data-f='tp' value='"+esc(e.tp)+"'></td>"
     +"<td>"+sel(e.fb,"data-i='"+i+"' data-f='fb'")+"</td>"
     +"<td>"+(c.ready?"<span class='b "+badge(c.fin)+"'>"+c.fin.toFixed(2)+"</span>":"<span class='mut'>–</span>")+"</td><td>"+(r.pos?"<span class='b "+(r.pos<=3?"bg":"bgy")+"'>"+r.pos+"º</span>":"<span class='mut'>–</span>")+"</td></tr>"});
-  $("tb").innerHTML=h||"<tr><td colspan='9' class='mut tc' style='padding:24px'>Nenhum colaborador. Importe a lista em “Colaboradores”.</td></tr>";
+  $("tb").innerHTML=h||"<tr><td colspan='10' class='mut tc' style='padding:24px'>Nenhum colaborador. Importe a lista em “Colaboradores”.</td></tr>";
   $("nEmp").textContent=S.emps.length+" no total";
   $("tEmpList").innerHTML=S.emps.map(function(e,i){return"<tr><td><input class='fi' style='width:100%' data-n='"+i+"' value='"+esc(e.nome)+"'></td><td>"+esc(e.cargo)+"</td><td>"+esc(e.depto)+"</td><td>"+esc(e.filial)+"</td><td>"+esc(e.mat)+"</td><td><button class='btn btdk btn-xs' data-x='"+i+"'>Excluir</button></td></tr>"}).join("")||"<tr><td colspan='6' class='mut tc' style='padding:18px'>Vazio</td></tr>";
   $("nHist").textContent=S.hist.length+" ocorrência(s)";
@@ -545,7 +546,7 @@ async function telaAcesso(pw){
     <div class="kgrid" id="lk"></div>
     <div class="card"><div class="flts"><div><label class="flbl">Buscar</label><input class="fi" id="lq" placeholder="Nome ou matrícula"></div>
       <div${deps.length>1?"":' style="display:none"'}><label class="flbl">Departamento</label><select id="ldp"><option value="">Todos</option>${deps.map(d=>`<option>${esc(d)}</option>`).join("")}</select></div></div>
-      ${tab(["#","Colaborador"].concat(H.map((h,i)=>h+" ("+W[i]+"%)"),["Nota final","Posição"]),"ltb")}</div></div>
+      ${tab(["#","Colaborador"].concat(H.map((h,i)=>h+" ("+W[i]+"%)").flatMap((t,i)=>i===1?[t,"Atestado"]:[t]),["Nota final","Posição"]),"ltb")}</div></div>
     <div class="page" id="p-feedback"><div class="pghdr"><div><h1>Feedback</h1><div class="sub">Escreva o retorno de cada colaborador. Ao salvar, ele vai para o resultado final.</div></div><div class="acts"><button class="btn bto" id="fbAll">🖨 Imprimir todos com feedback</button></div></div>
       <div class="card"><label class="flbl">Colaborador</label><select id="fbS" style="width:100%;margin-bottom:14px">${D.linhas.map((a,i)=>`<option value="${i}">${esc(a.nome)} — ${esc(a.depto)}</option>`).join("")}</select>
       <div id="fbN" style="margin-bottom:14px"></div>
@@ -568,6 +569,7 @@ async function telaAcesso(pw){
     return`<tr data-i="${i}" data-r="${esc(a.ref)}"><td class="mut">${i+1}</td><td><b>${esc(a.nome)}</b><div class="mut">${esc(a.cargo)} · ${esc(a.depto)} · ${esc(a.mat)}</div><button class="btn bto btn-xs" data-fb="${i}" style="margin-top:6px">✎ Feedback${a.comentario||a.atencao?" ✓":""}</button></td>
       <td><input class="fi" type="number" step="0.1" min="0" max="1000" data-k="perf" value="${esc(a.perf)}"></td>
       <td class="tc"><span class="b ${a.faltas?"br":a.atestados?"bo":"bgy"}">${a.faltas+a.atestados}</span><div class="mut">F ${a.faltas} · A ${a.atestados}</div></td>
+      <td class="tc"><span class="b ${a.atestados?"bo":"bgy"}">${a.atestados}</span></td>
       <td class="tc"><span class="b ${a.medidas?"bg":"bgy"}">${a.medidas}</span></td>
       <td class="tc">${a.tp==null?'<span class="mut">–</span>':esc(a.tp)}</td>
       <td>${sel(a.fb,"data-k='fb'")}</td>
@@ -627,5 +629,7 @@ inicio();
 </script>
 </body>
 </html>
+</body>
+</html>.
 </body>
 </html>.
