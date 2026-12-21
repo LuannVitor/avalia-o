@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>BrazilianFish — Avaliação de Desempenho</title>
 <style>
+body.lock nav,body.lock .main{display:none}
 :root{--bg:#f3f4f7;--s0:#fff;--s1:#fff;--s2:#f2f3f6;--s3:#e4e6eb;--s4:#d3d6dd;--tx:#1c2026;--tx2:#666d7a;--tx3:#8a8f99;--tx4:#c7cad1;
 --au:#b8901f;--au2:#d4af37;--au3:#8a6c10;--aub:rgba(201,162,39,.13);--aubr:rgba(201,162,39,.38);
 --gn:#16a34a;--gnb:rgba(22,163,74,.10);--gnbr:rgba(22,163,74,.28);--rd:#dc2626;--rdb:rgba(220,38,38,.09);--rdbr:rgba(220,38,38,.28);--bl:#2563eb;--blb:rgba(37,99,235,.09);--og:#ea580c;--ogb:rgba(234,88,12,.10);
@@ -75,6 +76,33 @@ nav{top:var(--hdr);bottom:auto;left:0;right:0;width:auto;flex-direction:row;heig
 .upz{border:2px dashed var(--s4);border-radius:var(--r);padding:30px 20px;text-align:center;cursor:pointer;transition:all .15s;background:var(--s0)}.upz:hover,.upz.drag{border-color:var(--au);background:var(--aub)}
 .alok{background:var(--gnb);color:var(--gn);border-color:var(--gnbr)}.ale{background:var(--rdb);color:var(--rd);border-color:var(--rdbr);font-weight:700}
 </style>
+<style id="ax">
+.ax-form{display:grid;grid-template-columns:1fr 1fr;gap:28px}@media(max-width:820px){.ax-form{grid-template-columns:1fr}}
+.ax-pw{display:flex;gap:8px;align-items:center}.ax-pw .fi{flex:1;width:auto!important;min-width:0}
+.ax-perm{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1.5px solid var(--s3);border-radius:var(--rsm);margin-bottom:8px;cursor:pointer;transition:border-color .15s,background .15s}
+.ax-perm:hover{border-color:var(--aubr)}.ax-perm.lk{opacity:.65;cursor:default}
+.ax-perm input{margin-top:3px;accent-color:var(--au)}.ax-perm b{display:block;font-size:12px}.ax-perm span{font-size:11px;color:var(--tx3)}
+.ax-list{max-height:230px;overflow:auto;border:1.5px solid var(--s3);border-radius:var(--rsm);background:var(--s2)}
+.ax-list label{display:flex;gap:8px;align-items:center;padding:7px 10px;border-bottom:1px solid var(--s3);font-size:12px;cursor:pointer}.ax-list label:hover{background:var(--aub)}.ax-list input{accent-color:var(--au)}
+.ax-foot{margin-top:16px;padding-top:14px;border-top:1px solid var(--s3);display:flex;justify-content:flex-end}
+.ax-av{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,var(--au),var(--au2));color:#000;font-weight:800;font-size:11px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
+.ax-who{display:flex;align-items:center;gap:10px;min-width:0}.ax-chips{display:flex;gap:4px;flex-wrap:wrap}
+.ax-ok{background:var(--gnb);border:1px solid var(--gnbr);border-radius:var(--r);padding:14px 16px;margin-bottom:14px}
+.ax-ok pre{white-space:pre-wrap;font-family:inherit;font-size:12px;background:var(--s1);border:1px solid var(--s3);border-radius:var(--rsm);padding:10px 12px;margin:10px 0}
+.ax-login{position:fixed;inset:0;z-index:999;display:flex;align-items:center;justify-content:center;padding:20px;background:radial-gradient(circle at 15% 10%,var(--aub),transparent 45%),var(--bg)}
+.ax-lc{width:100%;max-width:380px;background:var(--s1);border:1px solid var(--s3);border-radius:16px;padding:32px 28px;box-shadow:var(--sh)}
+.ax-lc h2{font-size:19px;font-weight:800;letter-spacing:-.3px;margin:14px 0 4px}.ax-lc .fi{width:100%;padding:10px 12px;font-size:13px}
+.ax-mark{width:46px;height:46px;border-radius:12px;background:linear-gradient(135deg,var(--au),var(--au2));display:flex;align-items:center;justify-content:center}
+.ax-err{color:var(--rd);font-size:11px;min-height:16px;margin-top:8px}
+.ax-top{background:var(--s1);border-bottom:1px solid var(--s3);padding:10px 20px;position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.ax-wrap{max-width:960px;margin:0 auto;padding:22px 20px 8px}
+.ax-seg{display:inline-flex;background:var(--s2);border:1px solid var(--s3);border-radius:10px;padding:3px;gap:2px;margin:4px 0 14px;flex-wrap:wrap}
+.ax-seg button{border:none;background:none;padding:7px 14px;border-radius:8px;font-family:inherit;font-size:12px;font-weight:600;color:var(--tx2);cursor:pointer}.ax-seg button.on{background:var(--s1);color:var(--au3);box-shadow:var(--sh)}
+.ax-prog{height:6px;border-radius:6px;background:var(--s3);overflow:hidden;margin:2px 0 16px}.ax-prog i{display:block;height:100%;background:linear-gradient(90deg,var(--au),var(--au2))}
+.ax-bar{position:sticky;bottom:0;background:var(--hdrbg);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--s3);padding:12px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:8px}
+.ax-hd{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.ax-g2{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:12px 0}
+@media(max-width:560px){.ax-g2{grid-template-columns:1fr}}
+</style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 </head>
 <body>
@@ -91,12 +119,13 @@ nav{top:var(--hdr);bottom:auto;left:0;right:0;width:auto;flex-direction:row;heig
   <button class="cnav" data-p="historico">🩺 Ocorrências</button>
   <div class="lbl">Sistema</div>
   <button class="cnav" data-p="config">⚙️ Pesos e regras</button>
+  <button class="cnav" data-p="acessos">🔑 Acessos</button>
 </nav>
 <div class="main">
 
 <div class="page active" id="p-resultado">
   <div class="pghdr"><div><h1>Avaliação de Desempenho</h1><div class="sub">Média ponderada de atingimento de metas, avaliação do superior imediato, absenteísmo, medidas disciplinares e avaliação de pares, com ranking</div></div>
-    <div class="acts"><button class="btn btg" id="bLink">Criar link para o líder</button><button class="btn bto" id="bCsv">⬇ Gerar CSV</button></div></div>
+    <div class="acts"><button class="btn btg" id="bLink">Liberar acesso a líder</button><button class="btn bto" id="bCsv">⬇ Gerar CSV</button></div></div>
   <div id="impRes"></div>
   <div class="kgrid" id="kpis"></div>
   <div class="card">
@@ -140,6 +169,32 @@ nav{top:var(--hdr);bottom:auto;left:0;right:0;width:auto;flex-direction:row;heig
     <div class="tw"><table><thead><tr><th>Data</th><th>Colaborador</th><th>Tipo</th><th>Observação</th><th></th></tr></thead><tbody id="tHistList"></tbody></table></div></div>
 </div>
 
+<div class="page" id="p-acessos">
+  <div class="pghdr"><div><h1>Acessos</h1><div class="sub">Libere pessoas por senha. Cada uma vê apenas os setores e as telas que você marcar. Você tem acesso total.</div></div>
+    <div class="acts"><button class="btn bto" id="bCopSite">🔗 Copiar endereço do sistema</button><button class="btn bto" id="bSair">Sair deste computador</button></div></div>
+  <div class="kgrid" id="axK"></div>
+  <div class="card"><div class="chdr"><div class="ctit"><div class="ci">➕</div>Liberar novo acesso</div></div>
+    <div class="ax-form">
+      <div>
+        <div class="fld"><label>Nome da pessoa</label><input class="fi" id="aNome" placeholder="Ex.: Maria Souza" style="width:100%"></div>
+        <div class="fld"><label>Senha de acesso</label><div class="ax-pw"><input class="fi" id="aSenha" autocomplete="off" placeholder="Mínimo 6 caracteres"><button type="button" class="btn bto btn-xs" id="aGer" style="margin:0">Gerar</button></div></div>
+        <label class="flbl" style="margin-top:14px">Telas liberadas</label>
+        <div class="ax-perm lk"><input type="checkbox" checked disabled><div><b>Avaliação e resultado</b><span>Preencher avaliações e ver nota final e posição</span></div></div>
+        <label class="ax-perm"><input type="checkbox" id="aCol"><div><b>Colaboradores</b><span>Lista com faltas, atestados, medidas e nota</span></div></label>
+        <label class="ax-perm"><input type="checkbox" id="aOco"><div><b>Ocorrências</b><span>Histórico de faltas, atestados e medidas</span></div></label>
+      </div>
+      <div>
+        <label class="flbl">Setores liberados <span class="b bg" id="aCnt">0 selecionado(s)</span></label>
+        <input class="fi" id="aBusca" placeholder="Buscar setor…" style="width:100%;margin-bottom:8px">
+        <div class="ax-list" id="aDeps"></div>
+        <div style="margin-top:8px"><button type="button" class="btn bto btn-xs" id="aTodos">Marcar os visíveis</button><button type="button" class="btn bto btn-xs" id="aNenhum">Limpar seleção</button></div>
+      </div>
+    </div>
+    <div class="ax-foot"><button class="btn btg" id="bAcesso" style="margin:0">Liberar acesso</button></div>
+  </div>
+  <div id="aOk"></div>
+  <div class="card"><div class="chdr"><div class="ctit"><div class="ci">🔑</div>Acessos liberados</div></div><div id="lkList" class="mut">Carregando…</div></div>
+</div>
 <div class="page" id="p-config">
   <div class="pghdr"><div><h1>Pesos e regras</h1><div class="sub">Defina quanto cada critério vale na nota final</div></div></div>
   <style>.rg{border-collapse:collapse;width:100%;min-width:880px;font-size:12px}.rg th,.rg td{border:1px solid #9aa7b2;padding:8px;text-align:center;text-transform:none}
@@ -351,47 +406,184 @@ function init(){
 var SB_URL="https://usrftsxjqtdznzumfyti.supabase.co",SB_KEY="sb_publishable_vsHFqDDzYiwpHsEh7KGQ9Q_rWAOeU4v";
 function rpc(f,b){return fetch(SB_URL+"/rest/v1/rpc/"+f,{method:"POST",headers:{apikey:SB_KEY,"Content-Type":"application/json"},body:JSON.stringify(b)}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()})}
 function ref(e){return String(e.mat||e.nome)}
-function copiar(u){
-  if(navigator.clipboard&&window.isSecureContext)return navigator.clipboard.writeText(u);
-  return new Promise(function(ok,no){var t=document.createElement("textarea");t.value=u;t.style.cssText="position:fixed;opacity:0";document.body.appendChild(t);t.select();
-    var r=false;try{r=document.execCommand("copy")}catch(x){}document.body.removeChild(t);r?ok():no()})}
-function criarLink(){
-  if(location.protocol==="file:")return toast("Publique o sistema na internet antes de criar o link.",1);
-  buildHM();var dv=$("dp").value,l=S.emps.filter(function(e){return!dv||e.depto===dv});
-  if(!l.length)return toast("Não há colaboradores para avaliar.",1);
-  rpc("criar_rodada",{itens:l.map(function(e){var c=calc(e),h=mine(e),f=h.filter(function(x){return x.tipo==="falta"}).length;
-    return{ref:ref(e),nome:e.nome,cargo:e.cargo||"",depto:e.depto||"",faltas:f,atestados:c.a,medidas:c.m}})})
-  .then(function(k){S.rounds=(S.rounds||[]).concat([{admin:k.admin,lider:k.lider}]);save();
-    var u=location.href.split(/[?#]/)[0]+"?lider="+k.lider;
-    copiar(u).then(function(){toast("Link copiado! É só colar e enviar ao líder.")}).catch(function(){window.prompt("Copie o link e envie ao líder:",u)})})
-  .catch(function(){toast("Não foi possível criar o link. Verifique a conexão.",1)})}
-function buscar(){
-  if(document.activeElement&&document.activeElement.dataset.f)return;
-  (S.rounds||[]).forEach(function(r){rpc("respostas",{k:r.admin}).then(function(L){var n=0;
+function ini(n){var p=String(n||"?").trim().split(/\s+/);return((p[0][0]||"")+(p.length>1?p[p.length-1][0]:"")).toUpperCase()}
+function site(){return location.href.split(/[?#]/)[0]}
+function copiar(u,msg){
+  var f=function(){toast(msg)},p=function(){window.prompt("Copie:",u)};
+  if(navigator.clipboard&&window.isSecureContext)return navigator.clipboard.writeText(u).then(f).catch(p);
+  var t=document.createElement("textarea");t.value=u;t.style.cssText="position:fixed;opacity:0";document.body.appendChild(t);t.select();
+  var r=false;try{r=document.execCommand("copy")}catch(x){}document.body.removeChild(t);r?f():p()}
+function sair(){try{localStorage.removeItem("avpw")}catch(e){}location.reload()}
+
+/* ---------- tela de entrada ---------- */
+function entrada(o){return new Promise(function(ok){
+  var d=document.createElement("div");d.className="ax-login";
+  d.innerHTML=`<form class="ax-lc" autocomplete="off"><div class="ax-mark"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div>
+  <h2>${o.titulo}</h2><p class="mut">${o.sub}</p>
+  <label class="flbl" style="margin-top:18px">${o.confirmar?"Nova senha":"Senha"}</label>
+  <div class="ax-pw"><input class="fi" type="password" id="axp" autocomplete="${o.confirmar?"new-password":"current-password"}"><button type="button" class="btn bto btn-xs" id="axv">Mostrar</button></div>
+  ${o.confirmar?`<label class="flbl" style="margin-top:12px">Confirmar senha</label><input class="fi" type="password" id="axc" autocomplete="new-password">`:""}
+  <div class="ax-err" id="axe"></div>
+  <button class="btn btg" id="axb" style="width:100%;justify-content:center;margin:10px 0 0;padding:10px">${o.botao}</button>
+  <p class="mut" style="margin-top:18px;text-align:center">${o.rodape}</p></form>`;
+  document.body.appendChild(d);var p=d.querySelector("#axp"),e=d.querySelector("#axe"),b=d.querySelector("#axb");p.focus();
+  d.querySelector("#axv").onclick=function(){var s=p.type==="password";p.type=s?"text":"password";this.textContent=s?"Ocultar":"Mostrar"};
+  d.querySelector("form").onsubmit=async function(ev){ev.preventDefault();e.textContent="";
+    if(!p.value){e.textContent="Digite a senha.";return}
+    if(o.confirmar&&p.value!==d.querySelector("#axc").value){e.textContent="As senhas não conferem.";return}
+    b.disabled=true;var t=b.textContent;b.textContent="Verificando…";var er;
+    try{er=await o.validar(p.value)}catch(x){er="Sem conexão. Tente novamente."}
+    b.disabled=false;b.textContent=t;
+    if(er){e.textContent=er;p.select();return}
+    d.remove();ok(p.value)}})}
+
+/* ---------- administrador: acesso total, dados na nuvem ---------- */
+var PW=null,tPush=null,_save=save,_render=render,ACC=[],SEL={},ULT="";
+save=function(){_save();agendar()};
+render=function(){_render();desenharSetores();axKpis()};
+function agendar(ms){clearTimeout(tPush);if(PW)tPush=setTimeout(empurrar,ms==null?1500:ms)}
+async function empurrar(){
+  if(!PW)return;buildHM();var vis={},oc=[];
+  var linhas=S.emps.filter(function(e){var k=ref(e);if(vis[k])return false;vis[k]=1;return true}).map(function(e){var c=calc(e);
+    mine(e).forEach(function(h){oc.push({ref:ref(e),dt:h.data||"",tipo:h.tipo||"",obs:h.obs||""})});
+    return{ref:ref(e),depto:e.depto||"",nome:e.nome,cargo:e.cargo||"",mat:e.mat||"",faltas:c.f,atestados:c.a,medidas:c.m,perf:e.perf||"",tp:e.tp||"",fb:e.fb==null?"":String(e.fb),comentario:e.com||"",atencao:e.at||"",env:e.env||null}});
+  try{var r=await rpc("admin_salvar",{p_senha:PW,p_dados:S,p_linhas:linhas,p_ocorr:oc});
+    if(r.erro)return toast("Senha não confere. Recarregue a página.",1);
+    S.srv=r.versao;_save()}catch(e){toast("Não foi possível salvar na nuvem. Tentarei de novo na próxima alteração.",1)}}
+function aplicar(d){S=d;if(!S.cfg||!S.cfg.w||S.cfg.w.length<5)S.cfg={w:[50,10,10,10,20],from:"",to:""};
+  [0,1,2,3,4].forEach(function(i){$("w"+i).value=S.cfg.w[i]});$("dFrom").value=S.cfg.from||"";$("dTo").value=S.cfg.to||"";render()}
+function nuvem(d){
+  var tem=!!(d.dados&&d.dados.emps&&d.dados.emps.length);
+  if(tem&&S.srv!==d.versao){
+    if(S.emps.length&&!S.srv&&!confirm("Já existem dados salvos na nuvem.\n\nOK = usar os da nuvem.\nCancelar = substituir a nuvem pelos dados deste computador."))tem=false;
+    if(tem){aplicar(d.dados);S.srv=d.versao;_save()}}
+  mostrarAcessos(d.acessos);agendar(tem?800:0);if(tem)buscar();setInterval(buscar,15000)}
+async function buscar(){
+  if(!PW||(document.activeElement&&document.activeElement.dataset.f))return;
+  try{var L=await rpc("admin_respostas",{p_senha:PW});if(!Array.isArray(L))return;var n=0;
     L.forEach(function(a){var e=S.emps.filter(function(x){return ref(x)===a.ref})[0];
-      if(!e||e.env===a.enviado_em||(e.env&&new Date(a.enviado_em)<new Date(e.env)))return;
-      ["perf","fb"].forEach(function(f){if(a[f]!=null)e[f]=String(a[f])});e.com=a.comentario;e.at=a.atencao;e.lider=a.lider;e.env=a.enviado_em;n++});
-    if(n){save();render();toast(n+" avaliação(ões) recebida(s) do líder.")}}).catch(function(){})})}
-function telaLider(k){
-  document.body.innerHTML="<div style='max-width:720px;margin:0 auto;padding:20px'><h1>Avaliação de desempenho</h1><p class='mut'>Preencha as avaliações e os feedbacks. Faltas, atestados e medidas já vêm do sistema.</p><label class='flbl'>Preenchido por</label><input class='fi' id='ln' style='width:100%'><div style='position:sticky;top:0;background:"+getComputedStyle(document.body).backgroundColor+";z-index:5;padding:10px 0'><label class='flbl'>Pesquisar colaborador</label><input class='fi' id='lq' type='search' style='width:100%' placeholder='Nome, matrícula ou cargo'><div class='mut' id='lc' style='margin-top:4px'></div></div><div id='ll'>Carregando…</div><button class='btn btg' id='le' style='display:none;margin-top:14px'>Enviar avaliação</button></div><div id='toast'></div>";
-  rpc("ver_rodada",{k:k}).then(function(L){
-    if(!L.length){$("ll").textContent="Link inválido. Peça um novo link ao RH.";return}
-    var cp=function(f,t,max,v){return"<div><label class='flbl'>"+t+"</label><input class='fi' style='width:100%' type='number' step='0.1' min='0' max='"+max+"' data-k='"+f+"' value='"+esc(v)+"'></div>"};
-    $("ll").innerHTML=L.map(function(a){return"<div class='card' style='margin-top:12px;padding:14px' data-r='"+esc(a.ref).replace(/'/g,"&#39;")+"'><b>"+esc(a.nome)+"</b><div class='mut'>"+esc(a.cargo)+" · Faltas "+a.faltas+" · Atestados "+a.atestados+" · Medidas "+a.medidas+"</div><div style='display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:10px 0'>"+cp("perf","Atingimento de metas (%)",1000,a.perf)+"<div><label class='flbl'>Avaliação do superior imediato</label>"+sel(a.fb,"data-k='fb' style='width:100%'")+"</div>"+"</div><label class='flbl'>Feedback - pontos positivos</label><textarea class='fi' data-k='comentario' style='width:100%;min-height:70px'>"+esc(a.comentario)+"</textarea><label class='flbl' style='margin-top:8px;display:block'>Feedback - pontos de atenção</label><textarea class='fi' data-k='atencao' style='width:100%;min-height:70px'>"+esc(a.atencao)+"</textarea></div>"}).join("");
-    $("le").style.display="";
-    var cards=document.querySelectorAll("#ll [data-r]");
-    $("lq").oninput=function(){var q=norm(this.value),n=0;[].forEach.call(cards,function(c,i){var a=L[i],ok=norm([a.nome,a.ref,a.cargo,a.depto].join(" ")).indexOf(q)>-1;c.style.display=ok?"":"none";if(ok)n++});$("lc").textContent=n+" de "+L.length+" colaborador(es)"};
-    $("lq").oninput();
-    $("le").onclick=function(){
-      var quem=$("ln").value.trim();if(!quem)return toast("Informe seu nome.",1);
-      var bad=[].some.call(document.querySelectorAll("#ll input"),function(i){return!i.validity.valid&&!i.validity.stepMismatch});
-      if(bad)return toast("Há um valor fora do limite.",1);
-      var itens=[];document.querySelectorAll("#ll [data-r]").forEach(function(c){var o={ref:c.dataset.r},tem=false;
-        c.querySelectorAll("[data-k]").forEach(function(i){var v=i.value.trim();if(v){tem=true;o[i.dataset.k]=v}});if(tem)itens.push(o)});
-      if(!itens.length)return toast("Preencha ao menos um colaborador.",1);
-      rpc("enviar",{k:k,quem:quem,itens:itens}).then(function(n){toast("Avaliação enviada ("+n+").")}).catch(function(){toast("Falha no envio. Tente novamente.",1)})}
-  }).catch(function(){$("ll").textContent="Não foi possível carregar. Atualize a página."})}
-var LK=new URLSearchParams(location.search).get("lider");
+      if(!e||e.env===a.enviado_em)return;
+      if(a.perf!=null)e.perf=String(a.perf);if(a.fb!=null)e.fb=String(a.fb);
+      e.com=a.comentario||"";e.at=a.atencao||"";e.lider=a.lider;e.env=a.enviado_em;n++});
+    if(n){_save();render();agendar();toast(n+" avaliação(ões) recebida(s) dos líderes.")}}catch(e){}}
+
+/* ---------- página Acessos ---------- */
+function setores(){var d=[];S.emps.forEach(function(e){if(e.depto&&d.indexOf(e.depto)<0)d.push(e.depto)});return d.sort()}
+function axKpis(){var k=$("axK");if(!k)return;var tot=setores(),cob={};ACC.forEach(function(a){a.deptos.forEach(function(d){cob[d]=1})});
+  var sem=tot.filter(function(d){return!cob[d]}).length,K=[["👤",ACC.length,"Pessoas com acesso","var(--aub)"],["✅",Object.keys(cob).length,"Setores liberados","var(--gnb)"],["⚠️",sem,"Setores sem acesso","var(--ogb)"]];
+  k.innerHTML=K.map(function(x){return`<div class="kpi"><div class="kico" style="background:${x[3]}">${x[0]}</div><div><div class="kn">${x[1]}</div><div class="kl">${x[2]}</div></div></div>`}).join("")}
+function desenharSetores(){var l=$("aDeps");if(!l)return;var q=norm($("aBusca").value),v=setores().filter(function(d){return norm(d).indexOf(q)>-1});
+  l.innerHTML=v.map(function(d){return`<label><input type="checkbox" data-d="${esc(d)}"${SEL[d]?" checked":""}> ${esc(d)}</label>`}).join("")||`<div class="mut" style="padding:12px">${setores().length?"Nenhum setor encontrado.":"Importe os colaboradores para listar os setores."}</div>`;
+  var n=Object.keys(SEL).length;$("aCnt").textContent=n+" selecionado(s)"}
+function chips(L,max){var h=L.slice(0,max).map(function(x){return`<span class="b bgy">${esc(x)}</span>`}).join("");return`<div class="ax-chips">${h}${L.length>max?`<span class="b bg" title="${esc(L.slice(max).join(", "))}">+${L.length-max}</span>`:""}</div>`}
+var NP={colaboradores:"Colaboradores",ocorrencias:"Ocorrências"};
+function mostrarAcessos(L){ACC=L||[];axKpis();
+  $("lkList").innerHTML=ACC.length?`<div class="tw"><table><thead><tr><th>Pessoa</th><th>Setores liberados</th><th>Telas</th><th></th></tr></thead><tbody>${ACC.map(function(a){return`<tr><td><div class="ax-who"><div class="ax-av">${esc(ini(a.nome))}</div><div><b>${esc(a.nome)}</b><div class="mut">desde ${a.criado?new Date(a.criado).toLocaleDateString("pt-BR"):"–"}</div></div></div></td><td>${chips(a.deptos,2)}</td><td>${chips(["Avaliação"].concat(a.paginas.map(function(p){return NP[p]})),3)}</td><td style="white-space:nowrap;text-align:right"><button class="btn bto btn-xs" data-cv="${a.id}">Copiar convite</button><button class="btn btdk btn-xs" data-rv="${a.id}">Revogar</button></td></tr>`}).join("")}</tbody></table></div>`:`<div class="mut" style="padding:6px 0">Nenhuma pessoa liberada ainda. Preencha o formulário acima para criar o primeiro acesso.</div>`}
+function gerarSenha(){var c="abcdefghjkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789",a=new Uint32Array(8);crypto.getRandomValues(a);return[].map.call(a,function(x){return c[x%c.length]}).join("")}
+async function criarAcesso(){
+  if(!PW)return toast("Entre como administrador (recarregue a página).",1);
+  var nome=$("aNome").value.trim(),senha=$("aSenha").value,deps=Object.keys(SEL),pg=[];
+  if($("aCol").checked)pg.push("colaboradores");if($("aOco").checked)pg.push("ocorrencias");
+  if(!nome)return toast("Informe o nome da pessoa.",1);if(senha.length<6)return toast("A senha precisa de ao menos 6 caracteres.",1);if(!deps.length)return toast("Marque ao menos um setor.",1);
+  var b=$("bAcesso");b.disabled=true;
+  try{clearTimeout(tPush);await empurrar();var r=await rpc("admin_acesso_criar",{p_senha:PW,p_nome:nome,p_nova:senha,p_deptos:deps,p_paginas:pg});
+    if(r.erro)return toast(r.erro==="repetida"?"Essa senha já é usada por outra pessoa. Escolha outra.":"Não foi possível liberar o acesso.",1);
+    mostrarAcessos(r.acessos);
+    ULT=`Olá, ${nome}! Segue seu acesso ao sistema de Avaliação de Desempenho.\n\nEndereço: ${site()}\nSenha: ${senha}\nSetor(es): ${deps.join(", ")}\n\nPor segurança, não compartilhe sua senha.`;
+    $("aOk").innerHTML=`<div class="ax-ok"><b>✅ Acesso liberado para ${esc(nome)}</b><div class="mut">Esta é a única vez que a senha aparece. Copie a mensagem e envie à pessoa.</div><pre>${esc(ULT)}</pre><button class="btn btg" id="aCopMsg">Copiar mensagem</button></div>`;
+    $("aNome").value="";$("aSenha").value="";SEL={};$("aCol").checked=$("aOco").checked=false;desenharSetores()}
+  catch(e){toast("Falha ao liberar o acesso. Verifique a conexão.",1)}finally{b.disabled=false}}
+function ligarAdmin(){
+  $("bLink").onclick=function(){location.hash="acessos"};$("bAcesso").onclick=criarAcesso;$("bSair").onclick=sair;
+  $("bCopSite").onclick=function(){copiar(site(),"Endereço copiado!")};
+  $("aGer").onclick=function(){$("aSenha").value=gerarSenha()};$("aBusca").oninput=desenharSetores;
+  $("aDeps").onchange=function(ev){var d=ev.target.dataset.d;if(d===undefined)return;if(ev.target.checked)SEL[d]=1;else delete SEL[d];$("aCnt").textContent=Object.keys(SEL).length+" selecionado(s)"};
+  $("aTodos").onclick=function(){[].forEach.call($("aDeps").querySelectorAll("input"),function(i){i.checked=true;SEL[i.dataset.d]=1});desenharSetores()};
+  $("aNenhum").onclick=function(){SEL={};desenharSetores()};
+  $("aOk").onclick=function(ev){if(ev.target.id==="aCopMsg")copiar(ULT,"Mensagem copiada! Cole no WhatsApp ou e-mail.")};
+  $("lkList").onclick=async function(ev){var t=ev.target.dataset,a;
+    if(t.cv){a=ACC.filter(function(x){return x.id===t.cv})[0];copiar(`Olá, ${a.nome}! Acesse o sistema de Avaliação de Desempenho: ${site()}\nUse a senha que o administrador informou.`,"Convite copiado!")}
+    if(t.rv&&confirm("Revogar este acesso? A pessoa perde a entrada na hora.")){try{var d=await rpc("admin_acesso_revogar",{p_senha:PW,p_id:t.rv});if(!d.erro){mostrarAcessos(d.acessos);toast("Acesso revogado.")}}catch(e){toast("Falha ao revogar.",1)}}};
+  desenharSetores();axKpis()}
+
+/* ---------- pessoa liberada: só o que o administrador marcou ---------- */
+async function telaAcesso(pw){
+  document.body.classList.remove("lock");
+  document.body.innerHTML=`<div class="ax-top"><div class="ax-who"><div class="ax-av" id="lav">…</div><div style="min-width:0"><b id="lnm">Carregando…</b><div class="mut" id="lst"></div></div></div><button class="btn bto btn-xs" id="lx">Sair</button></div>
+  <div class="ax-wrap"><h1 style="font-size:20px;font-weight:800;letter-spacing:-.3px">Avaliação de desempenho</h1><p class="mut" style="margin:2px 0 14px">Faltas, atestados e medidas vêm do sistema. Preencha metas, avaliação do superior e feedbacks.</p>
+  <div class="kgrid" id="lk"></div><div class="ax-prog"><i id="lpg" style="width:0"></i></div><div class="ax-seg" id="tabs"></div>
+  <div class="card" style="padding:12px 14px"><label class="flbl">Pesquisar</label><input class="fi" id="lq" type="search" style="width:100%" placeholder="Nome, matrícula ou cargo"><div class="mut" id="lc" style="margin-top:6px"></div></div>
+  <div id="lv"></div></div>
+  <div class="ax-bar" id="lbar"><span class="mut" id="ld">Nenhuma alteração pendente.</span><button class="btn btg" id="le" style="margin:0">Enviar avaliação</button></div><div id="toast"></div>`;
+  $("lx").onclick=sair;
+  var D=null,aba="aval",NM={},DIRTY={};
+  function tabela(h,rows){return`<div class="tw card" style="padding:0"><table><thead><tr>${h.map(function(x){return"<th>"+x+"</th>"}).join("")}</tr></thead><tbody>${rows.join("")||`<tr><td colspan="${h.length}" class="mut tc" style="padding:18px">Nada encontrado.</td></tr>`}</tbody></table></div>`}
+  function pend(){var n=Object.keys(DIRTY).length;$("ld").textContent=n?n+" colaborador(es) com alterações não enviadas.":"Nenhuma alteração pendente.";$("le").disabled=!n}
+  function ver(){
+    var q=norm($("lq").value),L=D.linhas,n=0;
+    $("lbar").style.display=aba==="aval"?"":"none";
+    [].forEach.call($("tabs").children,function(b){b.className=b.dataset.a===aba?"on":""});
+    if(aba==="aval"){[].forEach.call(document.querySelectorAll("#lv [data-r]"),function(c,i){var a=L[i],ok=norm([a.nome,a.ref,a.cargo].join(" ")).indexOf(q)>-1;c.style.display=ok?"":"none";if(ok)n++});$("lc").textContent=n+" de "+L.length+" colaborador(es)";return}
+    if(aba==="colab"){var r=L.filter(function(a){return norm([a.nome,a.ref,a.cargo,a.depto].join(" ")).indexOf(q)>-1});$("lc").textContent=r.length+" colaborador(es)";
+      $("lv").innerHTML=tabela(["Colaborador","Cargo","Setor","Matrícula","Faltas","Atestados","Medidas","Nota final","Posição"],r.map(function(a){return`<tr><td><b>${esc(a.nome)}</b></td><td>${esc(a.cargo)}</td><td>${esc(a.depto)}</td><td>${esc(a.mat)}</td><td>${a.faltas}</td><td>${a.atestados}</td><td>${a.medidas}</td><td>${a.ready?`<span class="b ${badge(a.fin)}">${Number(a.fin).toFixed(2)}</span>`:"–"}</td><td>${a.ready?a.pos+"º":"–"}</td></tr>`}))}
+    else{var o=D.ocorr.filter(function(x){return norm((NM[x.ref]||"")+" "+x.ref+" "+x.tipo+" "+x.obs).indexOf(q)>-1}).sort(function(a,b){return(pdate(b.dt)||0)-(pdate(a.dt)||0)});$("lc").textContent=o.length+" ocorrência(s)";
+      $("lv").innerHTML=tabela(["Data","Colaborador","Tipo","Observação"],o.map(function(x){return`<tr><td>${esc(x.dt)}</td><td><b>${esc(NM[x.ref]||x.ref)}</b></td><td><span class="b ${x.tipo==="falta"?"br":x.tipo==="medida"?"bg":"bo"}">${esc(x.tipo)}</span></td><td>${esc(x.obs)}</td></tr>`}))}}
+  function desenhar(){
+    var L=D.linhas,cp=function(f,t,max,v){return`<div><label class="flbl">${t}</label><input class="fi" style="width:100%" type="number" step="0.1" min="0" max="${max}" data-k="${f}" value="${esc(v)}"></div>`};
+    if(aba==="aval"){$("lv").innerHTML=L.map(function(a){
+      var st=a.ready?`<span class="b bgr">Avaliado</span> <span class="b ${badge(a.fin)}">Nota ${Number(a.fin).toFixed(2)}</span> <span class="b bgy">${a.pos}º</span>`:`<span class="b bo">Pendente</span>`;
+      return`<div class="card" data-r="${esc(a.ref).replace(/'/g,"&#39;")}"><div class="ax-hd"><div class="ax-who"><div class="ax-av">${esc(ini(a.nome))}</div><div style="min-width:0"><b>${esc(a.nome)}</b><div class="mut">${esc(a.cargo)} · Matrícula ${esc(a.mat)}</div></div></div><div>${st}</div></div>
+      <div style="margin:10px 0"><span class="b ${a.faltas?"br":"bgy"}">Faltas ${a.faltas}</span> <span class="b ${a.atestados?"bo":"bgy"}">Atestados ${a.atestados}</span> <span class="b ${a.medidas?"bg":"bgy"}">Medidas ${a.medidas}</span></div>
+      <div class="ax-g2">${cp("perf","Atingimento de metas (%)",1000,a.perf)}<div><label class="flbl">Avaliação do superior imediato</label>${sel(a.fb,"data-k='fb' style='width:100%'")}</div></div>
+      <label class="flbl">Feedback - pontos positivos</label><textarea class="fi" data-k="comentario" style="width:100%;min-height:70px;font-family:inherit;font-size:12px">${esc(a.comentario)}</textarea>
+      <label class="flbl" style="margin-top:8px">Feedback - pontos de atenção</label><textarea class="fi" data-k="atencao" style="width:100%;min-height:70px;font-family:inherit;font-size:12px">${esc(a.atencao)}</textarea></div>`}).join("")}
+    ver()}
+  async function carregar(){
+    var d=await rpc("acesso_ver",{p_senha:pw});
+    if(d.erro){sair();return}
+    D=d;DIRTY={};D.linhas.forEach(function(a){NM[a.ref]=a.nome});var dp={},L=D.linhas,rd=L.filter(function(a){return a.ready});L.forEach(function(a){dp[a.depto]=1});
+    $("lav").textContent=ini(D.nome);$("lnm").textContent=D.nome;$("lst").textContent=Object.keys(dp).join(" · ");
+    var med=rd.length?rd.reduce(function(s,a){return s+Number(a.fin)},0)/rd.length:null;
+    $("lk").innerHTML=[["👥",L.length,"Colaboradores","var(--aub)"],["✅",rd.length,"Avaliados","var(--gnb)"],["⏳",L.length-rd.length,"Pendentes","var(--ogb)"],["⭐",med==null?"–":med.toFixed(2),"Média da equipe","var(--blb)"]].map(function(x){return`<div class="kpi"><div class="kico" style="background:${x[3]}">${x[0]}</div><div><div class="kn">${x[1]}</div><div class="kl">${x[2]}</div></div></div>`}).join("");
+    $("lpg").style.width=(L.length?rd.length/L.length*100:0)+"%";
+    var T=[["aval","Avaliação e resultado"]];if(D.paginas.indexOf("colaboradores")>-1)T.push(["colab","Colaboradores"]);if(D.paginas.indexOf("ocorrencias")>-1)T.push(["ocor","Ocorrências"]);
+    $("tabs").style.display=T.length>1?"":"none";$("tabs").innerHTML=T.map(function(t){return`<button data-a="${t[0]}">${t[1]}</button>`}).join("");
+    desenhar();pend()}
+  $("tabs").onclick=function(ev){var a=ev.target.dataset.a;if(a&&a!==aba){aba=a;desenhar()}};
+  $("lq").oninput=ver;
+  var marca=function(ev){var c=ev.target.closest("[data-r]");if(c){DIRTY[c.dataset.r]=1;pend()}};$("lv").addEventListener("input",marca);$("lv").addEventListener("change",marca);
+  $("le").onclick=async function(){
+    var bad=[].some.call(document.querySelectorAll("#lv input"),function(i){return!i.validity.valid&&!i.validity.stepMismatch});
+    if(bad)return toast("Há um valor fora do limite.",1);
+    var itens=[];document.querySelectorAll("#lv [data-r]").forEach(function(c){if(!DIRTY[c.dataset.r])return;var o={ref:c.dataset.r};
+      c.querySelectorAll("[data-k]").forEach(function(i){var v=i.value.trim();if(v)o[i.dataset.k]=v});itens.push(o)});
+    if(!itens.length)return;var b=this;b.disabled=true;
+    try{var n=await rpc("acesso_enviar",{p_senha:pw,p_quem:D.nome,p_itens:itens});toast("Avaliação enviada ("+n+"). Resultado atualizado.");await carregar()}
+    catch(e){toast("Falha no envio. Tente novamente.",1);b.disabled=false}};
+  try{await carregar()}catch(e){$("lnm").textContent="Não foi possível carregar. Atualize a página."}}
+
+/* ---------- entrada: senha única; o sistema reconhece administrador ou pessoa liberada ---------- */
+async function inicio(){
+  if(location.protocol==="file:"){init();ligarAdmin();return}
+  document.body.classList.add("lock");var pw=null,tipo=null;try{pw=localStorage.getItem("avpw")}catch(e){}
+  try{
+    var st=await rpc("admin_status",{});
+    if(!st.tem_senha){pw=await entrada({titulo:"Crie a senha de administrador",sub:"Ela dá acesso total ao sistema. Guarde em local seguro.",confirmar:true,botao:"Criar senha e entrar",rodape:"Depois você poderá liberar outras pessoas por setor.",
+      validar:async function(s){if(s.length<6)return"Use ao menos 6 caracteres.";var r=await rpc("admin_definir_senha",{p_nova:s});return r.ok?null:"A senha já foi definida."}})}
+    var l=pw?await rpc("av_login",{p_senha:pw}):{};
+    if(l.tipo)tipo=l.tipo;
+    else{try{localStorage.removeItem("avpw")}catch(e){}
+      pw=await entrada({titulo:"Acesso restrito",sub:"Digite a senha que você recebeu para entrar no sistema.",botao:"Entrar",rodape:"Cada acesso vê somente o que o administrador liberou.",
+        validar:async function(s){var r=await rpc("av_login",{p_senha:s});if(r.tipo){tipo=r.tipo;return null}return r.erro==="bloqueado"?"Muitas tentativas. Tente novamente em 10 minutos.":"Senha incorreta."}})}
+    try{localStorage.setItem("avpw",pw)}catch(e){}
+    if(tipo==="acesso")return telaAcesso(pw);
+    var d=await rpc("admin_carregar",{p_senha:pw});PW=pw;
+    document.body.classList.remove("lock");init();ligarAdmin();nuvem(d)
+  }catch(e){document.body.classList.remove("lock");document.body.innerHTML="<p style='padding:30px'>Sem conexão com o servidor. Atualize a página.</p>"}}
+inicio();
+</script>
+</body>
+</html>
 if(LK)telaLider(LK);else{init();$("bLink").onclick=criarLink;buscar();setInterval(buscar,15000)}
 </script>
 </body>
