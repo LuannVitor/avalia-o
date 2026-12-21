@@ -534,10 +534,10 @@ async function telaAcesso(pw){
   var D,W=[50,10,10,10,20],DIRTY={},NM={};
   try{D=await rpc("acesso_ver",{p_senha:pw});if(D.erro){sair();return}var P=await rpc("acesso_pesos",{p_senha:pw});if(P.w&&P.w.length>=5)W=P.w}
   catch(e){main.innerHTML='<div class="page active"><div class="al">Não foi possível carregar. Atualize a página.</div></div>';return}
-  var hasC=D.paginas.indexOf("colaboradores")>-1,hasO=D.paginas.indexOf("ocorrencias")>-1,NMP={resultado:"Resultado",feedback:"Feedback",regras:"Pesos e regras",colaboradores:"Colaboradores",historico:"Ocorrências"};
+  var hasC=D.paginas.indexOf("colaboradores")>-1,hasO=D.paginas.indexOf("ocorrencias")>-1,NMP={resultado:"Resultado",feedback:"Feedback",regras:"Pesos e regras",senha:"Minha senha",colaboradores:"Colaboradores",historico:"Ocorrências"};
   var H=["Atingimento de metas %","Absenteísmo (ausências)","Medidas disciplinares","Avaliação de pares (Top %)","Avaliação do superior imediato"];
   document.querySelector(".uav").textContent=ini(D.nome);document.querySelector(".unm").textContent=D.nome;document.querySelector(".uro").textContent="Acesso restrito";
-  nav.innerHTML=`<div class="lbl">Avaliação de Desempenho</div><button class="cnav on" data-p="resultado">📊 Resultado</button><button class="cnav" data-p="feedback">💬 Feedback</button><button class="cnav" data-p="regras">⚖️ Pesos e regras</button>${hasC||hasO?'<div class="lbl">Dados</div>':""}${hasC?'<button class="cnav" data-p="colaboradores">👥 Colaboradores</button>':""}${hasO?'<button class="cnav" data-p="historico">🩺 Ocorrências</button>':""}<div class="lbl">Conta</div><button class="cnav" id="lx">🚪 Sair</button>`;
+  nav.innerHTML=`<div class="lbl">Avaliação de Desempenho</div><button class="cnav on" data-p="resultado">📊 Resultado</button><button class="cnav" data-p="feedback">💬 Feedback</button><button class="cnav" data-p="regras">⚖️ Pesos e regras</button>${hasC||hasO?'<div class="lbl">Dados</div>':""}${hasC?'<button class="cnav" data-p="colaboradores">👥 Colaboradores</button>':""}${hasO?'<button class="cnav" data-p="historico">🩺 Ocorrências</button>':""}<div class="lbl">Conta</div><button class="cnav" data-p="senha">🔑 Minha senha</button><button class="cnav" id="lx">🚪 Sair</button>`;
   var deps=[];D.linhas.forEach(function(a){if(deps.indexOf(a.depto)<0)deps.push(a.depto)});deps.sort();
   var tab=(h,id)=>`<div class="tw"><table><thead><tr>${h.map(x=>"<th>"+x+"</th>").join("")}</tr></thead><tbody id="${id}"></tbody></table></div>`;
   main.innerHTML=`<div class="page active" id="p-resultado">
@@ -554,6 +554,12 @@ async function telaAcesso(pw){
       <div class="grid2"><div><label class="flbl">Pontos positivos</label><textarea class="fi" id="fbC" data-k="comentario" maxlength="2000" style="font-family:inherit;font-size:12px"></textarea></div><div><label class="flbl">Pontos de atenção</label><textarea class="fi" id="fbA" data-k="atencao" maxlength="2000" style="font-family:inherit;font-size:12px"></textarea></div></div>
       <div style="margin-top:14px"><button class="btn btg" id="fbOk">Salvar e enviar</button><button class="btn bto" id="fbP">🖨 Imprimir</button></div></div></div>
     <div class="page" id="p-regras"><div class="pghdr"><div><h1>Pesos e regras</h1><div class="sub">Somente para consulta</div></div></div><div class="card" id="rgV"></div></div>
+    <div class="page" id="p-senha"><div class="pghdr"><div><h1>Minha senha</h1><div class="sub">Troque a senha de acesso quando quiser. A anterior deixa de funcionar na hora.</div></div></div>
+      <div class="card" style="max-width:420px"><div class="fld"><label>Senha atual</label><input class="fi" type="password" id="sbA" autocomplete="current-password" style="width:100%"></div>
+      <div class="fld"><label>Nova senha (mínimo 6 caracteres)</label><input class="fi" type="password" id="sbN" autocomplete="new-password" style="width:100%"></div>
+      <div class="fld"><label>Confirmar nova senha</label><input class="fi" type="password" id="sbC" autocomplete="new-password" style="width:100%"></div>
+      <div class="ax-err" id="sbE"></div>
+      <div style="margin-top:10px"><button class="btn btg" id="sbOk">Alterar senha</button><button class="btn bto" id="sbV" type="button">Mostrar</button></div></div></div>
     ${hasC?`<div class="page" id="p-colaboradores"><div class="pghdr"><div><h1>Colaboradores</h1><div class="sub">Colaboradores dos setores liberados para você</div></div></div>
       <div class="card"><div class="chdr"><div class="ctit"><div class="ci">📋</div>Cadastrados</div><span class="mut" id="nC"></span></div><div class="flts"><div><label class="flbl">Buscar</label><input class="fi" id="qC" placeholder="Nome ou matrícula"></div></div>${tab(["Nome","Cargo","Depto","Matrícula","Faltas","Atestados","Medidas"],"tC")}</div></div>`:""}
     ${hasO?`<div class="page" id="p-historico"><div class="pghdr"><div><h1>Ocorrências</h1><div class="sub">Faltas, atestados e medidas dos colaboradores dos seus setores</div></div></div>
@@ -605,6 +611,17 @@ async function telaAcesso(pw){
   $("le").onclick=$("fbOk").onclick=enviar;
   var cs=cfgP.querySelector("style"),tw=cfgP.querySelector(".tw");tw.querySelectorAll("input").forEach(i=>i.replaceWith(W[+i.id.slice(1)]+"%"));
   [W[0],W[4]+W[1]+W[2],W[3]].forEach((v,i)=>tw.querySelector("#g"+i).textContent=v+"%");tw.querySelectorAll("[id]").forEach(x=>x.removeAttribute("id"));$("rgV").append(cs,tw);
+  $("sbV").onclick=function(){var o=$("sbA").type==="password";["sbA","sbN","sbC"].forEach(function(i){$(i).type=o?"text":"password"});this.textContent=o?"Ocultar":"Mostrar"};
+  $("sbOk").onclick=async function(){var n=$("sbN").value,e=$("sbE"),b=this;e.textContent="";
+    if($("sbA").value!==pw){e.textContent="A senha atual não confere.";return}
+    if(n.length<6){e.textContent="A nova senha precisa de ao menos 6 caracteres.";return}
+    if(n!==$("sbC").value){e.textContent="A confirmação é diferente da nova senha.";return}
+    b.disabled=true;
+    try{var r=await rpc("acesso_trocar_senha",{p_senha:pw,p_nova:n});
+      if(r.erro){e.textContent=r.erro==="igual"?"A nova senha deve ser diferente da atual.":r.erro==="indisponivel"?"Escolha outra senha.":r.erro==="curta"?"Use de 6 a 72 caracteres.":"Não foi possível alterar. Entre novamente.";return}
+      pw=n;try{localStorage.setItem("avpw",n)}catch(x){}
+      ["sbA","sbN","sbC"].forEach(function(i){$(i).value=""});toast("Senha alterada com sucesso.")}
+    catch(x){e.textContent="Sem conexão. Tente novamente."}finally{b.disabled=false}};
   tudo();fbAbrir()}
 
 /* ---------- entrada: senha única; o sistema reconhece administrador ou pessoa liberada ---------- */
