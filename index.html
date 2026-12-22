@@ -109,16 +109,104 @@ nav{top:var(--hdr);bottom:auto;left:0;right:0;width:auto;flex-direction:row;heig
 @media(max-width:560px){.ax-g2{grid-template-columns:1fr}}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<style id="pro">
+:root{--r:12px;--sh:0 1px 2px rgba(20,24,40,.05),0 6px 20px rgba(20,24,40,.06)}
+.card,.kpi{box-shadow:var(--sh)}.kpi{border-radius:12px}.kn{font-size:24px}
+.pghdr h1{font-size:23px}thead th{position:sticky;top:0;z-index:2;background:var(--s2)}
+#p-resultado .tw{max-height:72vh;overflow:auto}tbody tr:nth-child(even) td{background:rgba(127,127,127,.035)}
+.cnav{padding:10px 12px}.btn{border-radius:8px}
+.db-g{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(340px,1fr))}.db-g .card{margin:0}
+.db-r{display:grid;grid-template-columns:118px 1fr 70px;gap:10px;align-items:center;margin:9px 0;font-size:12px}
+.db-b{height:9px;background:var(--s3);border-radius:9px;overflow:hidden}.db-b i{display:block;height:100%;border-radius:9px}.db-v{text-align:right}
+.db-m{display:flex;gap:6px;align-items:flex-end;height:160px;padding-top:6px}.db-mc{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;height:100%}
+.db-mb{flex:1;display:flex;align-items:flex-end;gap:2px;width:100%;justify-content:center}.db-mb i{width:30%;max-width:14px;border-radius:3px 3px 0 0}.db-mc span{font-size:10px;color:var(--tx3)}
+.db-lg{display:flex;gap:14px;margin-top:10px;font-size:11px;color:var(--tx2)}.db-lg i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:5px}
+.db-li{display:grid;grid-template-columns:22px 1fr auto;gap:8px;align-items:center;padding:7px 0;border-bottom:1px solid var(--s2)}.db-sc{max-height:340px;overflow:auto}
+.db-n{font-size:11px;color:var(--tx3);margin:-6px 0 14px}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style id="pro2">
+:root{--ff:'Manrope','Segoe UI',system-ui,sans-serif;--bg:#edf1f3;--r:10px;--sh:none;--sea:#0d2b38;--sea2:#14404f}
+body{font-family:var(--ff);font-variant-numeric:tabular-nums;letter-spacing:-.005em}
+:focus-visible{outline:2px solid var(--au2);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+header{border-bottom:1px solid var(--s3)}.h-logo{font-size:18px}.h-logo i{text-transform:none;letter-spacing:.2px;font-size:11px;font-weight:600}
+nav{background:var(--sea);border-right:0;padding:18px 12px}
+.lbl{color:#6f93a3;text-transform:none;letter-spacing:.2px;font-size:11px;font-weight:700;padding:14px 12px 6px}
+.cnav{color:#b9cfd8;padding:10px 12px;border-radius:8px;font-weight:600}.cnav:hover{background:rgba(255,255,255,.07);color:#fff;border-color:transparent}
+.cnav.on{background:rgba(212,175,55,.15);color:#f3d97a;border-color:transparent;box-shadow:inset 3px 0 0 var(--au2)}
+.card,.kpi{border-radius:10px;box-shadow:none}.card{padding:20px 22px}.kpi:hover{transform:none;border-color:var(--s4)}
+.ctit{font-size:14px;font-weight:700}.ci{border-radius:8px}
+.pghdr h1{font-size:25px;font-weight:800;letter-spacing:-.6px}.pghdr .sub{font-size:12px;color:var(--tx2);max-width:760px}
+th{text-transform:none;letter-spacing:0;font-size:11px;font-weight:700;color:var(--tx2);padding:11px 10px}td{padding:10px}
+.b{border-radius:6px;padding:3px 9px}.btn{border-radius:8px;font-weight:700}
+.fi,select,textarea{border-radius:8px}
+.tw{border-radius:10px;scrollbar-width:thin}
+.hero{display:grid;grid-template-columns:230px 1fr;gap:28px;align-items:center;background:var(--s1);border:1px solid var(--s3);border-radius:12px;padding:24px 28px;margin-bottom:14px;border-left:5px solid var(--au2)}
+@media(max-width:760px){.hero{grid-template-columns:1fr;justify-items:center;text-align:center}}
+.ring{width:190px;height:190px}.rg-n{font:800 34px var(--ff);fill:var(--tx)}.rg-s{font:600 11px var(--ff);fill:var(--tx3)}
+.hero h2{font-size:17px;font-weight:800;letter-spacing:-.3px}.hero p{color:var(--tx2);font-size:12px;margin:2px 0 14px}
+.stk{display:flex;height:14px;border-radius:7px;overflow:hidden;background:var(--s3);gap:2px}.stk i{display:block;min-width:3px}
+.lgd{display:flex;flex-wrap:wrap;gap:6px 18px;margin:10px 0 18px;font-size:12px;color:var(--tx2)}.lgd i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}.lgd b{color:var(--tx)}
+.st{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));border-top:1px solid var(--s3);padding-top:16px;gap:14px}
+.st div{padding-left:12px;border-left:3px solid var(--s3)}.st b{display:block;font-size:22px;font-weight:800;letter-spacing:-.5px;line-height:1.1}.st span{font-size:11px;color:var(--tx2)}
+.db-g{gap:14px}.db-m{background:repeating-linear-gradient(to top,transparent 0,transparent 39px,var(--s2) 39px,var(--s2) 40px)}
+.db-r{grid-template-columns:110px 1fr 78px}.db-b{height:10px}
+.flbl,.fld label{text-transform:none;letter-spacing:0;font-size:11px;font-weight:700;color:var(--tx2)}
+#tb td select.fi{width:178px;min-width:178px}#tb td:nth-child(2){min-width:230px}
+/* alinhamento */
+#p-resultado thead th:nth-child(n+3),#p-resultado tbody td:nth-child(n+3){text-align:center}
+#p-resultado thead th,#p-resultado tbody td{vertical-align:middle}
+#p-resultado thead th:first-child,#p-resultado tbody td:first-child{width:44px;text-align:center}
+#p-resultado td .fi{width:84px;text-align:center;margin:0 auto;display:block}
+#p-resultado td select.fi{width:178px;text-align:left}
+#p-resultado .b{min-width:34px;justify-content:center}
+#tb td:nth-child(2),#ltb td:nth-child(2){min-width:240px}
+#p-colaboradores th:nth-child(n+5),#p-colaboradores td:nth-child(n+5){text-align:center}
+#p-colaboradores td{vertical-align:middle}
+#p-historico td:last-child,#p-historico th:last-child{text-align:right;width:90px}
+#tHistList td:nth-child(4){max-width:420px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#p-historico td{vertical-align:middle}
+table.rg .tt{background:var(--sea);color:#fff;font-size:14px;font-weight:700;letter-spacing:0}
+table.rg th,table.rg .gp{background:var(--sea2);color:#fff;font-weight:600}
+table.rg th,table.rg td{border-color:var(--s3)}table.rg td{background:var(--s1);color:var(--tx)}
+table.rg .pk{background:var(--aub)}table.rg .ind{padding:12px 14px}table.rg .gp{font-weight:700}
+.ax-form>div>label.flbl{display:flex;align-items:center;gap:8px;min-height:24px;margin-bottom:6px}
+.ax-form .fld{margin-bottom:14px}.ax-list{height:230px}
+.ax-form+.ax-foot{margin-top:20px}
+/* largura */
+:root{--nav:208px}
+.page{max-width:1920px;padding:24px 22px}
+#p-resultado thead th,#p-resultado tbody td{padding-left:7px;padding-right:7px}
+#tb td:nth-child(2),#ltb td:nth-child(2){min-width:210px}
+#p-resultado td select.fi{width:166px;min-width:166px}
+#p-resultado td .fi{width:76px}
+@media(min-width:1500px){#p-resultado td select.fi{width:178px;min-width:178px}#p-resultado td .fi{width:84px}#tb td:nth-child(2),#ltb td:nth-child(2){min-width:260px}}
+@media(max-width:800px){:root{--nav:0px}.page{padding:16px}}
+/* dashboard estilo painel */
+.d3{display:grid;gap:14px;grid-template-columns:1.35fr 1fr 1fr;margin-bottom:14px}.d2{display:grid;gap:14px;grid-template-columns:1.3fr 1fr;margin-bottom:14px}
+@media(max-width:1100px){.d3,.d2{grid-template-columns:1fr}}
+.pc{background:var(--s1);border:1px solid var(--s3);border-radius:10px;padding:18px 20px;min-width:0}.pc h3{font-size:14px;font-weight:800;letter-spacing:-.2px}.pc .ps{font-size:11px;color:var(--tx3);margin:2px 0 14px}
+.dn-w{display:flex;align-items:center;gap:18px}.dn{width:170px;height:170px;flex:none}.dn-n{font:800 26px var(--ff);fill:var(--tx)}.dn-s{font:600 9px var(--ff);fill:var(--tx3);letter-spacing:.5px}
+.dn-l{flex:1;min-width:0;max-height:176px;overflow:auto;font-size:11px}.dn-l div{display:grid;grid-template-columns:12px 1fr auto;gap:8px;align-items:center;padding:4px 0}.dn-l i{width:9px;height:9px;border-radius:50%}.dn-l span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--tx2)}.dn-l b{font-size:11px}
+.dn-c{display:flex;justify-content:center}.gg{width:230px;max-width:100%;display:block;margin:6px auto 0}.gg-n{font:800 30px var(--ff);fill:var(--tx)}.gg-s{font:600 10px var(--ff);fill:var(--tx3)}
+.ln{width:100%;height:auto;display:block}.ln text{font:600 10px var(--ff);fill:var(--tx3)}.ln .v{fill:var(--tx);font-weight:800}
+.tp{display:grid;grid-template-columns:150px 1fr;gap:10px;align-items:center;margin:11px 0;font-size:12px}.tp span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--tx2)}
+.tp div{height:20px;background:var(--s2);border-radius:5px;overflow:hidden}.tp i{display:flex;height:100%;align-items:center;justify-content:flex-end;padding-right:8px;color:#fff;font-size:11px;font-weight:800;border-radius:5px;font-style:normal;min-width:34px}
+.dsec{font-size:13px;font-weight:800;margin:22px 0 10px;color:var(--tx2)}
+</style>
 </head>
 <body>
 <header>
-  <div class="h-logo">🐟 <div>Brazilian<span>Fish</span></div><i>DP Sistema</i></div>
+  <div class="h-logo"><img src="data:image/png;base64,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" alt="" style="height:26px;width:auto"><div>Brazilian<span>Fish</span></div></div>
   <div class="bc">Avaliação de Desempenho › <b id="bc">Resultado</b></div>
   <div class="uch"><div class="uav">DP</div><div><div class="unm">Departamento Pessoal</div><div class="uro">Avaliação de Desempenho</div></div></div>
 </header>
 <nav>
   <div class="lbl">Avaliação de Desempenho</div>
-  <button class="cnav on" data-p="resultado">📊 Resultado</button>
+  <button class="cnav on" data-p="dashboard">📈 Dashboard</button>
+  <button class="cnav" data-p="resultado">📊 Resultado</button>
   <div class="lbl">Dados</div>
   <button class="cnav" data-p="colaboradores">👥 Colaboradores</button>
   <button class="cnav" data-p="historico">🩺 Ocorrências</button>
@@ -128,7 +216,13 @@ nav{top:var(--hdr);bottom:auto;left:0;right:0;width:auto;flex-direction:row;heig
 </nav>
 <div class="main">
 
-<div class="page active" id="p-resultado">
+<div class="page active" id="p-dashboard">
+  <div class="pghdr"><div><h1>Dashboard</h1><div class="sub" id="dbPer"></div></div>
+    <div class="acts"><select id="dbDp" aria-label="Departamento"></select></div></div>
+  <div id="dbBody"></div>
+</div>
+
+<div class="page" id="p-resultado">
   <div class="pghdr"><div><h1>Avaliação de Desempenho</h1><div class="sub">Média ponderada de atingimento de metas, avaliação do superior imediato, absenteísmo, medidas disciplinares e avaliação de pares, com ranking</div></div>
     <div class="acts"><button class="btn btg" id="bLink">Liberar acesso a líder</button><button class="btn bto" id="bCsv">⬇ Gerar CSV</button></div></div>
   <div id="impRes"></div>
@@ -138,7 +232,7 @@ nav{top:var(--hdr);bottom:auto;left:0;right:0;width:auto;flex-direction:row;heig
       <div><label class="flbl">Buscar</label><input class="fi" id="q" placeholder="Nome ou matrícula"></div>
       <div><label class="flbl">Departamento</label><select id="dp"></select></div>
     </div>
-    <div class="tw"><table><thead><tr><th>#</th><th>Colaborador</th><th id="h0"></th><th id="h1"></th><th>Atestado</th><th id="h2"></th><th id="h3"></th><th id="h4"></th><th>Nota final</th><th>Posição</th></tr></thead><tbody id="tb"></tbody></table></div>
+    <div class="tw"><table><thead><tr><th>#</th><th>Colaborador</th><th id="h0"></th><th id="h1"></th><th>Atestado (não conta)</th><th id="h2"></th><th id="h3"></th><th id="h4"></th><th>Nota final</th><th>Posição</th></tr></thead><tbody id="tb"></tbody></table></div>
     <textarea id="out" style="display:none;margin-top:12px" readonly></textarea>
   </div>
 </div>
@@ -208,7 +302,7 @@ nav{top:var(--hdr);bottom:auto;left:0;right:0;width:auto;flex-direction:row;heig
     <div class="chdr"><div class="ctit"><div class="ci">⚖️</div>Pesos e critérios</div><span class="mut" id="wsum"></span></div>
     <div class="tw"><table class="rg"><thead><tr><th class="tt" colspan="8">Avaliação de desempenho</th></tr>
     <tr><th>Grupo de metas</th><th>Peso total</th><th>Indicador</th><th>Peso indiv.</th><th>80%<br>Não atende</th><th>90%<br>Atende parcialmente</th><th>100%<br>Atende plenamente</th><th>110%<br>Supera</th></tr></thead><tbody>
-<tr><td class="gp">Avaliação operacional</td><td id="g0"></td><td class="ind"><b>Atingimento de metas</b><br>Rendimento, produtividade, entregas. Gestor preenche a % atingida (máximo 110%).</td><td class="pk"><input class="fi" type="number" id="w0" min="0" aria-label="Peso" style="width:64px;text-align:center"></td><td>–</td><td>–</td><td>–</td><td>–</td></tr><tr><td class="gp" rowspan="3">Avaliação comportamental</td><td id="g1" rowspan="3"></td><td class="ind"><b>Avaliação do superior imediato</b><br>Gestor preenche</td><td class="pk"><input class="fi" type="number" id="w4" min="0" aria-label="Peso" style="width:64px;text-align:center"></td><td>0</td><td>1</td><td>2</td><td>3</td></tr><tr><td class="ind"><b>Absenteísmo</b> (faltas + atestados no ano)<br>Vem do sistema. Acima de 6: 0%</td><td class="pk"><input class="fi" type="number" id="w1" min="0" aria-label="Peso" style="width:64px;text-align:center"></td><td>5 a 6</td><td>3 a 4</td><td>1 a 2</td><td>0</td></tr><tr><td class="ind"><b>Medidas disciplinares</b> (no ano)<br>Vem do sistema. Acima de 2: 0%</td><td class="pk"><input class="fi" type="number" id="w2" min="0" aria-label="Peso" style="width:64px;text-align:center"></td><td>–</td><td>2</td><td>1</td><td>0</td></tr><tr><td class="gp">Avaliação pares</td><td id="g2"></td><td class="ind"><b>Avaliação de pares</b> (Top+)<br>Vem do sistema. Acima de 15%: 0%</td><td class="pk"><input class="fi" type="number" id="w3" min="0" aria-label="Peso" style="width:64px;text-align:center"></td><td>–</td><td>10% a 15%</td><td>5% a 10%</td><td>até 5%</td></tr>
+<tr><td class="gp">Avaliação operacional</td><td id="g0"></td><td class="ind"><b>Atingimento de metas</b><br>Rendimento, produtividade, entregas. Gestor preenche a % atingida (máximo 110%).</td><td class="pk"><input class="fi" type="number" id="w0" min="0" aria-label="Peso" style="width:64px;text-align:center"></td><td>–</td><td>–</td><td>–</td><td>–</td></tr><tr><td class="gp" rowspan="3">Avaliação comportamental</td><td id="g1" rowspan="3"></td><td class="ind"><b>Avaliação do superior imediato</b><br>Gestor preenche</td><td class="pk"><input class="fi" type="number" id="w4" min="0" aria-label="Peso" style="width:64px;text-align:center"></td><td>0</td><td>1</td><td>2</td><td>3</td></tr><tr><td class="ind"><b>Absenteísmo</b> (faltas no ano; atestados aparecem só para consulta e não contam)<br>Vem do sistema. Acima de 6: 0%</td><td class="pk"><input class="fi" type="number" id="w1" min="0" aria-label="Peso" style="width:64px;text-align:center"></td><td>5 a 6</td><td>3 a 4</td><td>1 a 2</td><td>0</td></tr><tr><td class="ind"><b>Medidas disciplinares</b> (no ano)<br>Vem do sistema. Acima de 2: 0%</td><td class="pk"><input class="fi" type="number" id="w2" min="0" aria-label="Peso" style="width:64px;text-align:center"></td><td>–</td><td>2</td><td>1</td><td>0</td></tr><tr><td class="gp">Avaliação pares</td><td id="g2"></td><td class="ind"><b>Avaliação de pares</b> (Top+)<br>Gestor escolhe o conceito</td><td class="pk"><input class="fi" type="number" id="w3" min="0" aria-label="Peso" style="width:64px;text-align:center"></td><td>Não atende</td><td>Atende parcialmente</td><td>Atende plenamente</td><td>Supera</td></tr>
     </tbody></table></div>
   </div>
   <div class="card">
@@ -260,17 +354,19 @@ function filled(v){return v!==""&&v!=null}
 function nivel(v){return /^[0-3]$/.test(String(v))}
 function fAbs(n){return n===0?1.1:n<=2?1:n<=4?0.9:n<=6?0.8:0}
 function fMed(n){return n===0?1.1:n===1?1:n===2?0.9:0}
-function fPar(p){return p<=5?1.1:p<=10?1:p<=15?0.9:0}
+function nvPct(v){if(v===""||v==null)return"";var p=num(v);return p<=5?3:p<=10?2:p<=15?1:0}
+function pqv(e){return e.pq!==undefined?e.pq:nvPct(e.tp)}
+function conc(v){return nivel(v)?["Não atende","Atende parcialmente","Atende plenamente","Supera"][v]:"–"}
 function calc(e){var hs=mine(e),t=function(k){return hs.filter(function(h){return h.tipo===k}).length},f=t("falta"),a=t("atestado"),m=t("medida"),w=S.cfg.w,sw=w[0]+w[1]+w[2]+w[3]+w[4];
-  var s=[filled(e.perf)?Math.max(0,Math.min(110,num(e.perf)))/100:0,fAbs(f+a),fMed(m),filled(e.tp)?fPar(num(e.tp)):0,nivel(e.fb)?0.8+0.1*Number(e.fb):0];
+  var s=[filled(e.perf)?Math.max(0,Math.min(110,num(e.perf)))/100:0,fAbs(f),fMed(m),nivel(pqv(e))?0.8+0.1*Number(pqv(e)):0,nivel(e.fb)?0.8+0.1*Number(e.fb):0];
   var fin=sw?s.reduce(function(t,v,i){return t+v*w[i]},0)/sw*100:0;
-  return{f:f,a:a,m:m,ready:filled(e.perf)&&(!w[3]||filled(e.tp))&&(!w[4]||nivel(e.fb)),fin:fin}}
+  return{f:f,a:a,m:m,ready:filled(e.perf)&&(!w[3]||nivel(pqv(e)))&&(!w[4]||nivel(e.fb)),fin:fin}}
 function badge(n){return n>=100?"bgr":n>=90?"bg":"br"}
 function sel(v,attr){return "<select class='fi' "+attr+"><option value=''>–</option>"+["0 Não atende","1 Atende parcialmente","2 Atende plenamente","3 Supera"].map(function(t,i){return "<option value='"+i+"'"+(String(v)===String(i)?" selected":"")+">"+t+"</option>"}).join("")+"</select>"}
 function render(){buildHM();
   var w=S.cfg.w,tot=w[0]+w[1]+w[2]+w[3]+w[4];$("wsum").textContent="Soma: "+tot+"%"+(tot!==100?" (a nota é normalizada)":"");
   $("g0").textContent=w[0]+"%";$("g1").textContent=(w[4]+w[1]+w[2])+"%";$("g2").textContent=w[3]+"%";
-  ["Atingimento de metas %","Absenteísmo (ausências)","Medidas disciplinares","Avaliação de pares (top %)","Avaliação do superior imediato"].forEach(function(n,i){$("h"+i).textContent=n+" ("+w[i]+"%)"});
+  ["Atingimento de metas %","Absenteísmo (faltas)","Medidas disciplinares","Avaliação de pares","Avaliação do superior imediato"].forEach(function(n,i){$("h"+i).textContent=n+" ("+w[i]+"%)"});
   var rows=S.emps.map(function(e,i){return{e:e,i:i,c:calc(e)}});
   var rk=rows.filter(function(r){return r.c.ready}).sort(function(a,b){return b.c.fin-a.c.fin});rk.forEach(function(r,j){r.pos=j+1});
   var deps=[];S.emps.forEach(function(e){if(e.depto&&deps.indexOf(e.depto)<0)deps.push(e.depto)});
@@ -282,10 +378,10 @@ function render(){buildHM();
   rows.forEach(function(r){var e=r.e,c=r.c,i=r.i;if(q&&norm(e.nome+" "+e.mat).indexOf(q)<0)return;if(dv&&e.depto!==dv)return;
     h+="<tr><td class='mut'>"+(i+1)+"</td><td><b>"+esc(e.nome)+"</b>"+"<div class='mut'>"+esc(e.cargo)+" · "+esc(e.depto)+" · "+esc(e.mat)+"</div>"+(e.com?"<div class='mut'>👍 "+esc(e.com)+"</div>":"")+(e.at?"<div class='mut'>⚠️ "+esc(e.at)+"</div>":"")+(e.com||e.at?"<button class='btn bto btn-xs' data-pr='"+i+"'>🖨 Imprimir feedback</button>":"")+"</td>"
     +"<td><input class='fi' type='number' step='0.1' min='0' data-i='"+i+"' data-f='perf' value='"+esc(e.perf)+"'></td>"
-    +"<td class='tc'><span class='b "+(c.f?"br":c.a?"bo":"bgy")+"'>"+(c.f+c.a)+"</span><div class='mut'>F "+c.f+" · A "+c.a+"</div></td>"
+    +"<td class='tc'><span class='b "+(c.f?"br":"bgy")+"'>"+c.f+"</span></td>"
     +"<td class='tc'><span class='b "+(c.a?"bo":"bgy")+"'>"+c.a+"</span></td>"
     +"<td class='tc'><span class='b "+(c.m?"bg":"bgy")+"'>"+c.m+"</span></td>"
-    +"<td><input class='fi' type='number' step='0.1' min='0' max='100' data-i='"+i+"' data-f='tp' value='"+esc(e.tp)+"'></td>"
+    +"<td>"+sel(pqv(e),"data-i='"+i+"' data-f='pq'")+"</td>"
     +"<td>"+sel(e.fb,"data-i='"+i+"' data-f='fb'")+"</td>"
     +"<td>"+(c.ready?"<span class='b "+badge(c.fin)+"'>"+c.fin.toFixed(2)+"</span>":"<span class='mut'>–</span>")+"</td><td>"+(r.pos?"<span class='b "+(r.pos<=3?"bg":"bgy")+"'>"+r.pos+"º</span>":"<span class='mut'>–</span>")+"</td></tr>"});
   $("tb").innerHTML=h||"<tr><td colspan='10' class='mut tc' style='padding:24px'>Nenhum colaborador. Importe a lista em “Colaboradores”.</td></tr>";
@@ -325,7 +421,7 @@ function importBase(file){
     if(!fn.length){st.innerHTML="<div class='al ale'>❌ Nenhum dado encontrado. Confira se a planilha tem as colunas Nome, Cargo, Departamento e Referência (ou Chapa).</div>";return}
     var old=S.emps;
     S.emps=fn.map(function(f){var ex=old.find(function(e){return e.mat&&nk(e.mat)===nk(f.mat)})||old.find(function(e){return norm(e.nome)===norm(f.nome)});
-      f.perf=ex?ex.perf:"";f.top=ex?ex.top:"";f.fb=ex?ex.fb:"";if(ex)["tp","com","at","lider","env"].forEach(function(k){if(ex[k]!==undefined)f[k]=ex[k]});return f});
+      f.perf=ex?ex.perf:"";f.top=ex?ex.top:"";f.fb=ex?ex.fb:"";if(ex)["tp","pq","com","at","lider","env"].forEach(function(k){if(ex[k]!==undefined)f[k]=ex[k]});return f});
     save();render();
     var nd=new Set(fn.map(function(f){return f.depto}).filter(Boolean)).size,nf=new Set(fn.map(function(f){return f.filial}).filter(Boolean)).size;
     st.innerHTML="<div class='al alok'>✅ <b>"+fn.length+" colaboradores</b> | <b>"+nd+" departamentos</b> | <b>"+nf+" filiais</b> — "+esc(file.name)+"</div>";
@@ -380,8 +476,8 @@ function wireZ(zid,fid,tp){var z=$(zid),f=$(fid);z.onclick=function(){f.click()}
   z.ondrop=function(e){e.preventDefault();z.classList.remove("drag");if(e.dataTransfer.files[0])importHistFile(e.dataTransfer.files[0],tp)}}
 function go(p){if(p!=="resultado")$("impRes").innerHTML="";document.querySelectorAll(".page").forEach(function(x){x.classList.toggle("active",x.id==="p-"+p)});
   document.querySelectorAll(".cnav").forEach(function(b){b.classList.toggle("on",b.dataset.p===p)});
-  var b=document.querySelector(".cnav[data-p='"+p+"']");if(b)$("bc").textContent=b.textContent.replace(/^\S+\s/,"")}
-function pageFromHash(){var p=(location.hash||"").slice(1);return document.getElementById("p-"+p)?p:"resultado"}
+  var b=document.querySelector(".cnav[data-p='"+p+"']");if(b)$("bc").textContent=b.textContent.replace(/^\S+\s/,"");if(p==="dashboard"&&window.dash)dash()}
+function pageFromHash(){var p=(location.hash||"").slice(1);return document.getElementById("p-"+p)?p:"dashboard"}
 function setCfg(){var c=S.cfg;[0,1,2,3,4].forEach(function(i){c.w[i]=parseFloat($("w"+i).value)||0});c.from=$("dFrom").value;c.to=$("dTo").value;save();render()}
 function fileTo(b,i,t){$(b).onclick=function(){$(i).click()};$(i).onchange=function(ev){var f=ev.target.files[0];if(!f)return;var r=new FileReader(),x=/\.xlsx?$/i.test(f.name);r.onload=function(){var v=r.result;if(x){if(typeof XLSX==="undefined")return toast("Biblioteca de Excel não carregou.",1);var wb=XLSX.read(v,{type:"array"});v=XLSX.utils.sheet_to_csv(wb.Sheets[wb.SheetNames[0]],{FS:";",dateNF:"dd/mm/yyyy"})}$(t).value=v;toast("Arquivo carregado. Clique em Importar.")};if(x)r.readAsArrayBuffer(f);else r.readAsText(f,"utf-8")}}
 function init(){
@@ -397,13 +493,13 @@ function init(){
   $("bClrH").onclick=function(){if(confirm("Apagar todas as ocorrências importadas?")){S.hist=[];save();render();toast("Ocorrências apagadas.")}};
   $("bAdd").onclick=function(){S.emps.push({nome:"Novo colaborador",depto:"",mat:"",perf:"",top:""});save();render()};
   $("bClr").onclick=function(){if(confirm("Apagar colaboradores e histórico?")){S.emps=[];S.hist=[];save();render();toast("Dados apagados.")}};
-  $("bCsv").onclick=function(){var l=["Posição;Nome;Cargo;Depto;Matrícula;Atingimento de metas %;Absenteísmo (ausências);Medidas disciplinares;Avaliação de pares (top %);Avaliação do superior imediato (0-3);Nota final"];
-    S.emps.map(function(e){return{e:e,c:calc(e)}}).sort(function(a,b){return b.c.fin-a.c.fin}).forEach(function(r,j){l.push([j+1,r.e.nome,r.e.cargo,r.e.depto,r.e.mat,r.e.perf,r.c.f+r.c.a,r.c.m,r.e.tp,r.e.fb,r.c.fin.toFixed(2).replace(".",",")].join(";"))});
+  $("bCsv").onclick=function(){var l=["Posição;Nome;Cargo;Depto;Matrícula;Atingimento de metas %;Faltas;Atestados;Medidas disciplinares;Avaliação de pares;Avaliação do superior imediato (0-3);Nota final"];
+    S.emps.map(function(e){return{e:e,c:calc(e)}}).sort(function(a,b){return b.c.fin-a.c.fin}).forEach(function(r,j){l.push([j+1,r.e.nome,r.e.cargo,r.e.depto,r.e.mat,r.e.perf,r.c.f,r.c.a,r.c.m,conc(pqv(r.e)),r.e.fb,r.c.fin.toFixed(2).replace(".",",")].join(";"))});
     var o=$("out");o.style.display="block";o.value=l.join("\n");o.select();toast("CSV gerado abaixo da tabela. Copie e cole no Excel.")};
   $("tb").addEventListener("input",function(ev){var t=ev.target;if(!t.dataset.f)return;S.emps[+t.dataset.i][t.dataset.f]=t.value;save();render();
     var el=document.querySelector("#tb input[data-i='"+t.dataset.i+"'][data-f='"+t.dataset.f+"']");if(el){el.focus();if(el.tagName==="INPUT"){var v=el.value;el.value="";el.value=v}}});
   $("tb").addEventListener("click",function(ev){var i=ev.target.dataset.pr;if(i===undefined)return;var e=S.emps[+i],c=calc(e);
-    imprimir(ficha({nome:e.nome,cargo:e.cargo,depto:e.depto,mat:e.mat,faltas:c.f,atestados:c.a,medidas:c.m,perf:e.perf,tp:e.tp,fb:e.fb,comentario:e.com,atencao:e.at},S.cfg.w,e.lider))});
+    imprimir(ficha({nome:e.nome,cargo:e.cargo,depto:e.depto,mat:e.mat,faltas:c.f,atestados:c.a,medidas:c.m,perf:e.perf,tp:pqv(e),fb:e.fb,comentario:e.com,atencao:e.at},S.cfg.w,e.lider))});
   $("tEmpList").addEventListener("change",function(ev){var t=ev.target;if(t.dataset.n!==undefined){S.emps[+t.dataset.n].nome=t.value;save();render()}});
   $("tEmpList").addEventListener("click",function(ev){var x=ev.target.dataset.x;if(x!==undefined){S.emps.splice(+x,1);save();render()}});
   $("tHistList").addEventListener("click",function(ev){var x=ev.target.dataset.hx;if(x!==undefined){S.hist.splice(+x,1);save();render()}});
@@ -448,13 +544,14 @@ function entrada(o){return new Promise(function(ok){
 /* ---------- administrador: acesso total, dados na nuvem ---------- */
 var PW=null,tPush=null,_save=save,_render=render,ACC=[],SEL={},ULT="",EDIT=null;
 save=function(){_save();agendar()};
-render=function(){_render();desenharSetores();axKpis()};
+render=function(){_render();desenharSetores();axKpis();var d=$("p-dashboard");if(d&&d.classList.contains("active"))dash()};
 function agendar(ms){clearTimeout(tPush);if(PW)tPush=setTimeout(empurrar,ms==null?1500:ms)}
 async function empurrar(){
   if(!PW)return;buildHM();var vis={},oc=[];
   var linhas=S.emps.filter(function(e){var k=ref(e);if(vis[k])return false;vis[k]=1;return true}).map(function(e){var c=calc(e);
     mine(e).forEach(function(h){oc.push({ref:ref(e),dt:h.data||"",tipo:h.tipo||"",obs:h.obs||""})});
-    return{ref:ref(e),depto:e.depto||"",nome:e.nome,cargo:e.cargo||"",mat:e.mat||"",faltas:c.f,atestados:c.a,medidas:c.m,perf:e.perf||"",tp:e.tp||"",fb:e.fb==null?"":String(e.fb),comentario:e.com||"",atencao:e.at||"",env:e.env||null}});
+    return{ref:ref(e),depto:e.depto||"",nome:e.nome,cargo:e.cargo||"",mat:e.mat||"",faltas:c.f,atestados:c.a,medidas:c.m,perf:e.perf||"",tp:String(pqv(e)),fb:e.fb==null?"":String(e.fb),comentario:e.com||"",atencao:e.at||"",env:e.env||null}});
+  S.cfg.pq=1;
   try{var r=await rpc("admin_salvar",{p_senha:PW,p_dados:S,p_linhas:linhas,p_ocorr:oc});
     if(r.erro)return toast("Senha não confere. Recarregue a página.",1);
     S.srv=r.versao;_save()}catch(e){toast("Não foi possível salvar na nuvem. Tentarei de novo na próxima alteração.",1)}}
@@ -474,6 +571,49 @@ async function buscar(){
       if(a.perf!=null)e.perf=String(a.perf);if(a.fb!=null)e.fb=String(a.fb);
       e.com=a.comentario||"";e.at=a.atencao||"";e.lider=a.lider;e.env=a.enviado_em;n++});
     if(n){_save();render();agendar();toast(n+" avaliação(ões) recebida(s) dos líderes.")}}catch(e){}}
+
+
+/* ---------- dashboard ---------- */
+function dash(){var P=$("p-dashboard");if(!P)return;
+ var sl=$("dbDp"),cur=sl.value,deps=[];S.emps.forEach(function(e){if(e.depto&&deps.indexOf(e.depto)<0)deps.push(e.depto)});deps.sort();
+ sl.innerHTML="<option value=''>Todos os departamentos</option>"+deps.map(function(d){return"<option>"+esc(d)+"</option>"}).join("");sl.value=deps.indexOf(cur)>-1?cur:"";
+ var dv=sl.value,R=S.emps.filter(function(e){return!dv||e.depto===dv}).map(function(e){return{e:e,c:calc(e),h:mine(e)}}),n=R.length,rd=R.filter(function(r){return r.c.ready}),
+ sm=function(k){return R.reduce(function(t,r){return t+r.c[k]},0)},avg=rd.length?rd.reduce(function(t,r){return t+r.c.fin},0)/rd.length:null,pc=function(x){return n?Math.round(x/n*100):0},
+ br=function(l,v,m,t,c){return"<div class='db-r'><span>"+l+"</span><div class='db-b'><i style='width:"+(m&&v?Math.max(2,v/m*100):0)+"%;background:"+(c||"var(--au2)")+"'></i></div><b class='db-v'>"+t+"</b></div>"},
+ card=function(t,b){return"<div class='card'><div class='chdr'><div class='ctit'>"+t+"</div></div>"+b+"</div>"},pcd=function(t,sb,b,x){return"<div class='pc' "+(x||"")+"><h3>"+t+"</h3><div class='ps'>"+sb+"</div>"+b+"</div>"},cnt=function(f){return R.filter(f).length},
+ PAL=["#b8901f","#2563eb","#16a34a","#9333ea","#ea580c","#0891b2","#dc2626","#64748b"];
+ $("dbPer").textContent=(S.cfg.from||S.cfg.to?"Ocorrências de "+(S.cfg.from||"início")+" a "+(S.cfg.to||"hoje"):"Ocorrências de todo o histórico")+". A nota é a média ponderada de metas, superior imediato, faltas, medidas e pares.";
+ var donut=function(it,tot,big,small){var r=58,Cc=2*Math.PI*r,o=0,a="";it.forEach(function(x){var l=tot?x.v/tot*Cc:0;a+="<circle cx='80' cy='80' r='"+r+"' fill='none' stroke='"+x.c+"' stroke-width='22' stroke-dasharray='"+l+" "+(Cc-l)+"' stroke-dashoffset='"+(-o)+"' transform='rotate(-90 80 80)'/>";o+=l});
+  return"<svg class='dn' viewBox='0 0 160 160' role='img'><circle cx='80' cy='80' r='58' fill='none' stroke='var(--s2)' stroke-width='22'/>"+a+"<text x='80' y='84' text-anchor='middle' class='dn-n'>"+big+"</text><text x='80' y='100' text-anchor='middle' class='dn-s'>"+small+"</text></svg>"};
+ var F={},D={};R.forEach(function(r){var f=r.e.filial||"(sem filial)";F[f]=(F[f]||0)+1;var d=r.e.depto||"(sem departamento)",o=D[d]=D[d]||{k:d,n:0,r:0,s:0,f:0,a:0};o.n++;o.f+=r.c.f;o.a+=r.c.a;if(r.c.ready){o.r++;o.s+=r.c.fin}});
+ var FL=Object.keys(F).map(function(k){return[k,F[k]]}).sort(function(a,b){return b[1]-a[1]}),DL=Object.keys(D).map(function(k){var o=D[k];o.avg=o.r?o.s/o.r:null;return o}).sort(function(a,b){return(b.avg==null?-1:b.avg)-(a.avg==null?-1:a.avg)});
+ var K=[["👥",n,"Total de colaboradores","var(--aub)"],["🏭",FL.length,"Filiais","var(--blb)"],["🗂️",DL.length,"Departamentos","var(--gnb)"],["✅",rd.length+" ("+pc(rd.length)+"%)","Avaliações concluídas","var(--aub)"],["❌",sm("f"),"Faltas no período","var(--rdb)"]],
+ h="<div class='kgrid'>"+K.map(function(k){return"<div class='kpi'><div class='kico' style='background:"+k[3]+"'>"+k[0]+"</div><div><div class='kn'>"+k[1]+"</div><div class='kl'>"+k[2]+"</div></div></div>"}).join("")+"</div>";
+ var fl=FL.map(function(x,i){return"<div><i style='background:"+PAL[i%PAL.length]+"'></i><span title='"+esc(x[0])+"'>"+esc(x[0])+"</span><b>"+x[1]+"</b></div>"}).join("");
+ var gp=avg==null?0:Math.min(1,avg/110),gc=avg==null?"var(--s4)":avg>=100?"var(--gn)":avg>=90?"var(--au2)":"var(--rd)";
+ h+="<div class='d3'>"+pcd("Colaboradores por filial","Distribuição da base filtrada","<div class='dn-w'>"+donut(FL.map(function(x,i){return{v:x[1],c:PAL[i%PAL.length]}}),n,n,"TOTAL")+"<div class='dn-l'>"+fl+"</div></div>")
+  +pcd("Avaliações concluídas","Colaboradores com avaliação completa","<div class='dn-c'>"+donut([{v:rd.length,c:"#16a34a"}],n,pc(rd.length)+"%","CONCLUÍDAS")+"</div>")
+  +pcd("Nota média","Média das avaliações concluídas","<svg class='gg' viewBox='0 0 200 118' role='img'><path d='M20 100A80 80 0 0 1 180 100' fill='none' stroke='var(--s3)' stroke-width='16' stroke-linecap='round'/><path d='M20 100A80 80 0 0 1 180 100' fill='none' stroke='"+gc+"' stroke-width='16' stroke-linecap='round' pathLength='100' stroke-dasharray='"+(gp*100)+" 100'/><text x='100' y='92' text-anchor='middle' class='gg-n'>"+(avg==null?"–":avg.toFixed(1))+"</text><text x='100' y='110' text-anchor='middle' class='gg-s'>de 110 · "+rd.length+" avaliações</text></svg>")+"</div>";
+ var M={};R.forEach(function(r){r.h.forEach(function(x){var d=pdate(x.data);if(!d||!(x.tipo in {falta:1,atestado:1,medida:1}))return;var k=d.getFullYear()*100+d.getMonth()+1;(M[k]=M[k]||{falta:0,atestado:0,medida:0})[x.tipo]++})});
+ var ks=Object.keys(M).sort().slice(-12),mx=1,TP=[["falta","#dc2626","Faltas"],["atestado","#ea580c","Atestados (consulta)"],["medida","#b8901f","Medidas"]];ks.forEach(function(k){TP.forEach(function(t){mx=Math.max(mx,M[k][t[0]])})});
+ var W=640,H=200,px=34,py=30,X=function(i){return px+(ks.length>1?i*(W-2*px)/(ks.length-1):(W-2*px)/2)},Y=function(v){return H-py-v/mx*(H-2*py-8)},ln="";
+ if(ks.length){for(var g=0;g<=3;g++){var gy=H-py-g/3*(H-2*py-8);ln+="<line x1='"+px+"' x2='"+(W-px)+"' y1='"+gy+"' y2='"+gy+"' stroke='var(--s2)'/>"}
+  TP.forEach(function(t,ti){ln+="<polyline fill='none' stroke='"+t[1]+"' stroke-width='"+(ti?1.5:2.5)+"' points='"+ks.map(function(k,i){return X(i)+","+Y(M[k][t[0]])}).join(" ")+"'/>"+ks.map(function(k,i){return"<circle cx='"+X(i)+"' cy='"+Y(M[k][t[0]])+"' r='"+(ti?2.5:4)+"' fill='"+t[1]+"'><title>"+t[2]+": "+M[k][t[0]]+"</title></circle>"+(ti?"":"<text class='v' x='"+X(i)+"' y='"+(Y(M[k][t[0]])-9)+"' text-anchor='middle'>"+M[k][t[0]]+"</text>")}).join("")});
+  ln+=ks.map(function(k,i){return"<text x='"+X(i)+"' y='"+(H-8)+"' text-anchor='middle'>"+pad(k%100)+"/"+String(Math.floor(k/100)).slice(2)+"</text>"}).join("")}
+ var top5=DL.filter(function(o){return o.avg!=null}).slice(0,5);
+ h+="<div class='d2'>"+pcd("Ocorrências por mês","Faltas, atestados (só consulta) e medidas disciplinares",ks.length?"<svg class='ln' viewBox='0 0 "+W+" "+H+"'>"+ln+"</svg><div class='db-lg'>"+TP.map(function(t){return"<span><i style='background:"+t[1]+"'></i>"+t[2]+"</span>"}).join("")+"</div>":"<div class='mut'>Nenhuma ocorrência com data no período.</div>")
+  +pcd("Top 5 departamentos por nota","Média das avaliações concluídas",top5.length?top5.map(function(o,i){return"<div class='tp'><span title='"+esc(o.k)+"'>"+esc(o.k)+"</span><div><i style='width:"+Math.max(8,Math.min(100,o.avg/110*100))+"%;background:"+PAL[i%PAL.length]+"'>"+o.avg.toFixed(1)+"</i></div></div>"}).join(""):"<div class='mut'>Nenhuma avaliação concluída ainda.</div>")+"</div>";
+ var PG=[["Metas",cnt(function(r){return filled(r.e.perf)})],["Pares",cnt(function(r){return nivel(pqv(r.e))})],["Superior imediato",cnt(function(r){return nivel(r.e.fb)})],["Concluídas",rd.length]];
+ h+="<div class='dsec'>Detalhamento da avaliação</div><div class='db-g'>"+card("Andamento do preenchimento",PG.map(function(g){return br(g[0],g[1],n,g[1]+" · "+pc(g[1])+"%",g[0]==="Concluídas"?"var(--gn)":"var(--au2)")}).join(""))
+  +card("Faltas por faixa",[["Sem faltas",0,0,"var(--gn)"],["1 a 2",1,2,"var(--au2)"],["3 a 4",3,4,"var(--og)"],["5 a 6",5,6,"var(--og)"],["Acima de 6",7,1e9,"var(--rd)"]].map(function(f){var v=cnt(function(r){return r.c.f>=f[1]&&r.c.f<=f[2]});return br(f[0],v,n,v+" · "+pc(v)+"%",f[3])}).join(""))
+  +card("Medidas disciplinares",[["Nenhuma",0,0,"var(--gn)"],["1",1,1,"var(--au2)"],["2",2,2,"var(--og)"],["3 ou mais",3,1e9,"var(--rd)"]].map(function(f){var v=cnt(function(r){return r.c.m>=f[1]&&r.c.m<=f[2]});return br(f[0],v,n,v+" · "+pc(v)+"%",f[3])}).join(""))+"</div>";
+ h+="<div style='margin-top:14px'>"+card("Resultado por departamento","<div class='tw db-sc'><table><thead><tr><th>Departamento</th><th class='tc'>Colaboradores</th><th class='tc'>Avaliados</th><th>Nota média</th><th class='tc'>Faltas</th><th class='tc'>Atestados</th></tr></thead><tbody>"+DL.map(function(o){return"<tr><td><b>"+esc(o.k)+"</b></td><td class='tc'>"+o.n+"</td><td class='tc'>"+Math.round(o.r/o.n*100)+"%</td><td style='min-width:150px'>"+(o.avg==null?"<span class='mut'>–</span>":"<div class='db-r' style='grid-template-columns:1fr 44px;margin:0'><div class='db-b'><i style='width:"+Math.min(100,o.avg/110*100)+"%;background:"+(o.avg>=100?"var(--gn)":o.avg>=90?"var(--au2)":"var(--rd)")+"'></i></div><b class='db-v'>"+o.avg.toFixed(1)+"</b></div>")+"</td><td class='tc'>"+o.f+"</td><td class='tc'>"+o.a+"</td></tr>"}).join("")+"</tbody></table></div>")+"</div>";
+ var rk=rd.slice().sort(function(a,b){return b.c.fin-a.c.fin}),li=function(a,f){return a.length?a.map(function(r,i){return"<div class='db-li'><span class='mut'>"+(i+1)+"</span><div><b>"+esc(r.e.nome)+"</b><div class='mut'>"+esc(r.e.depto)+"</div></div>"+f(r)+"</div>"}).join(""):"<div class='mut'>Nenhuma avaliação concluída ainda.</div>"},
+ nt=function(r){return"<span class='b "+badge(r.c.fin)+"'>"+r.c.fin.toFixed(2)+"</span>"};
+ h+="<div class='db-g' style='margin-top:14px'>"+card("Maiores notas",li(rk.slice(0,10),nt))+card("Pontos de atenção: menores notas",li(rk.slice(-10).reverse(),nt))
+  +card("Mais faltas",li(R.filter(function(r){return r.c.f>0}).sort(function(a,b){return b.c.f-a.c.f}).slice(0,10),function(r){return"<span class='b br'>"+r.c.f+"</span>"}))+"</div>";
+ h+="<div class='db-n' style='margin-top:14px'>O absenteísmo considera só as faltas. Os atestados aparecem apenas para consulta e não entram na nota.</div>";
+ $("dbBody").innerHTML=h}
 
 /* ---------- página Acessos ---------- */
 function setores(){var d=[];S.emps.forEach(function(e){if(e.depto&&d.indexOf(e.depto)<0)d.push(e.depto)});return d.sort()}
@@ -509,7 +649,7 @@ function editarAcesso(a){EDIT=a.id;$("aOk").innerHTML="";$("aNome").value=a.nome
   $("aTit").textContent="Editar acesso de "+a.nome;$("bAcesso").textContent="Salvar alterações";$("bCancEd").style.display="";$("aBusca").value="";desenharSetores();
   $("aNome").scrollIntoView({behavior:"smooth",block:"center"})}
 function ligarAdmin(){
-  $("bLink").onclick=function(){location.hash="acessos"};$("bAcesso").onclick=criarAcesso;$("bCancEd").onclick=sairEdicao;$("bSair").onclick=sair;
+  $("bLink").onclick=function(){location.hash="acessos"};$("bAcesso").onclick=criarAcesso;$("dbDp").onchange=dash;$("bCancEd").onclick=sairEdicao;$("bSair").onclick=sair;
   $("bCopSite").onclick=function(){copiar(site(),"Endereço copiado!")};
   $("aGer").onclick=function(){$("aSenha").value=gerarSenha()};$("aBusca").oninput=desenharSetores;
   $("aDeps").onchange=function(ev){var d=ev.target.dataset.d;if(d===undefined)return;if(ev.target.checked)SEL[d]=1;else delete SEL[d];$("aCnt").textContent=Object.keys(SEL).length+" selecionado(s)"};
@@ -523,11 +663,11 @@ function ligarAdmin(){
   desenharSetores();axKpis()}
 
 /* ---------- nota ao vivo e ficha de impressão ---------- */
-function notaDe(a,W){var f=a.faltas+a.atestados,tem=v=>v!==""&&v!=null,sw=W.reduce((t,v)=>t+v,0);
-  var v=[tem(a.perf)?Math.max(0,Math.min(110,num(a.perf)))/100:null,fAbs(f),fMed(a.medidas),tem(a.tp)?fPar(num(a.tp)):null,nivel(a.fb)?0.8+0.1*Number(a.fb):null];
+function notaDe(a,W){var f=fAbs(a.faltas),tem=v=>v!==""&&v!=null,sw=W.reduce((t,v)=>t+v,0);
+  var v=[tem(a.perf)?Math.max(0,Math.min(110,num(a.perf)))/100:null,f,fMed(a.medidas),nivel(a.tp)?0.8+0.1*Number(a.tp):null,nivel(a.fb)?0.8+0.1*Number(a.fb):null];
   return{v:v,fin:sw?v.reduce((t,x,i)=>t+(x||0)*W[i],0)/sw*100:0,ready:v.every((x,i)=>x!==null||!W[i]),comeco:v[0]!==null||v[4]!==null}}
-var CRIT=["Atingimento de metas","Absenteísmo (faltas + atestados)","Medidas disciplinares","Avaliação de pares (Top %)","Avaliação do superior imediato"];
-function ficha(a,W,quem){var n=notaDe(a,W),vl=[a.perf===""||a.perf==null?"–":a.perf+"%",a.faltas+a.atestados,a.medidas,a.tp===""||a.tp==null?"–":a.tp+"%",nivel(a.fb)?a.fb+" de 3":"–"];
+var CRIT=["Atingimento de metas","Absenteísmo (faltas)","Medidas disciplinares","Avaliação de pares (Top+)","Avaliação do superior imediato"];
+function ficha(a,W,quem){var n=notaDe(a,W),vl=[a.perf===""||a.perf==null?"–":a.perf+"%",a.faltas,a.medidas,conc(a.tp),nivel(a.fb)?a.fb+" de 3":"–"];
   return`<div class="ficha"><h2>BrazilianFish — Feedback de Avaliação de Desempenho</h2><p><b>${esc(a.nome)}</b> · ${esc(a.cargo)} · ${esc(a.depto)} · Matrícula ${esc(a.mat)}</p>
   <table style="margin-top:10px"><tr><th>Critério</th><th>Resultado</th><th>Peso</th></tr>${CRIT.map((c,i)=>`<tr><td>${c}</td><td>${esc(vl[i])}</td><td>${W[i]}%</td></tr>`).join("")}<tr><td><b>Nota final${n.ready?"":" (parcial)"}</b></td><td colspan="2"><b>${n.fin.toFixed(2)}</b></td></tr></table>
   <h3>Pontos positivos</h3><div class="cx">${esc(a.comentario)}</div><h3>Pontos de atenção</h3><div class="cx">${esc(a.atencao)}</div><h3>Plano de ação / comentários do colaborador</h3><div class="cx"></div>
@@ -540,10 +680,10 @@ async function telaAcesso(pw){
   var nav=document.querySelector("nav"),main=document.querySelector(".main"),cfgP=$("p-config").cloneNode(true);
   main.innerHTML='<div class="page active"><div class="mut">Carregando…</div></div>';
   var D,W=[50,10,10,10,20],DIRTY={},NM={};
-  try{D=await rpc("acesso_ver",{p_senha:pw});if(D.erro){sair();return}var P=await rpc("acesso_pesos",{p_senha:pw});if(P.w&&P.w.length>=5)W=P.w}
+  try{D=await rpc("acesso_ver",{p_senha:pw});if(D.erro){sair();return}if(!D.pq)D.linhas.forEach(function(a){a.tp=nvPct(a.tp)});var P=await rpc("acesso_pesos",{p_senha:pw});if(P.w&&P.w.length>=5)W=P.w}
   catch(e){main.innerHTML='<div class="page active"><div class="al">Não foi possível carregar. Atualize a página.</div></div>';return}
   var hasC=D.paginas.indexOf("colaboradores")>-1,hasO=D.paginas.indexOf("ocorrencias")>-1,NMP={resultado:"Resultado",feedback:"Feedback",regras:"Pesos e regras",senha:"Minha senha",colaboradores:"Colaboradores",historico:"Ocorrências"};
-  var H=["Atingimento de metas %","Absenteísmo (ausências)","Medidas disciplinares","Avaliação de pares (Top %)","Avaliação do superior imediato"];
+  var H=["Atingimento de metas %","Absenteísmo (faltas)","Medidas disciplinares","Avaliação de pares (Top+)","Avaliação do superior imediato"];
   document.querySelector(".uav").textContent=ini(D.nome);document.querySelector(".unm").textContent=D.nome;document.querySelector(".uro").textContent="Acesso restrito";
   nav.innerHTML=`<div class="lbl">Avaliação de Desempenho</div><button class="cnav on" data-p="resultado">📊 Resultado</button><button class="cnav" data-p="feedback">💬 Feedback</button><button class="cnav" data-p="regras">⚖️ Pesos e regras</button>${hasC||hasO?'<div class="lbl">Dados</div>':""}${hasC?'<button class="cnav" data-p="colaboradores">👥 Colaboradores</button>':""}${hasO?'<button class="cnav" data-p="historico">🩺 Ocorrências</button>':""}<div class="lbl">Conta</div><button class="cnav" data-p="senha">🔑 Minha senha</button><button class="cnav" id="lx">🚪 Sair</button>`;
   var deps=[];D.linhas.forEach(function(a){if(deps.indexOf(a.depto)<0)deps.push(a.depto)});deps.sort();
@@ -554,7 +694,7 @@ async function telaAcesso(pw){
     <div class="kgrid" id="lk"></div>
     <div class="card"><div class="flts"><div><label class="flbl">Buscar</label><input class="fi" id="lq" placeholder="Nome ou matrícula"></div>
       <div${deps.length>1?"":' style="display:none"'}><label class="flbl">Departamento</label><select id="ldp"><option value="">Todos</option>${deps.map(d=>`<option>${esc(d)}</option>`).join("")}</select></div></div>
-      ${tab(["#","Colaborador"].concat(H.map((h,i)=>h+" ("+W[i]+"%)").flatMap((t,i)=>i===1?[t,"Atestado"]:[t]),["Nota final","Posição"]),"ltb")}</div></div>
+      ${tab(["#","Colaborador"].concat(H.map((h,i)=>h+" ("+W[i]+"%)").flatMap((t,i)=>i===1?[t,"Atestado (não conta)"]:[t]),["Nota final","Posição"]),"ltb")}</div></div>
     <div class="page" id="p-feedback"><div class="pghdr"><div><h1>Feedback</h1><div class="sub">Escreva o retorno de cada colaborador. Ao salvar, ele vai para o resultado final.</div></div><div class="acts"><button class="btn bto" id="fbAll">🖨 Imprimir todos com feedback</button></div></div>
       <div class="card"><label class="flbl">Colaborador</label><select id="fbS" style="width:100%;margin-bottom:14px">${D.linhas.map((a,i)=>`<option value="${i}">${esc(a.nome)} — ${esc(a.depto)}</option>`).join("")}</select>
       <div id="fbN" style="margin-bottom:14px"></div>
@@ -582,10 +722,10 @@ async function telaAcesso(pw){
   function linhas(){$("ltb").innerHTML=D.linhas.map(function(a,i){
     return`<tr data-i="${i}" data-r="${esc(a.ref)}"><td class="mut">${i+1}</td><td><b>${esc(a.nome)}</b><div class="mut">${esc(a.cargo)} · ${esc(a.depto)} · ${esc(a.mat)}</div><button class="btn bto btn-xs" data-fb="${i}" style="margin-top:6px">✎ Feedback${a.comentario||a.atencao?" ✓":""}</button></td>
       <td><input class="fi" type="number" step="0.1" min="0" max="1000" data-k="perf" value="${esc(a.perf)}"></td>
-      <td class="tc"><span class="b ${a.faltas?"br":a.atestados?"bo":"bgy"}">${a.faltas+a.atestados}</span><div class="mut">F ${a.faltas} · A ${a.atestados}</div></td>
+      <td class="tc"><span class="b ${a.faltas?"br":"bgy"}">${a.faltas}</span></td>
       <td class="tc"><span class="b ${a.atestados?"bo":"bgy"}">${a.atestados}</span></td>
       <td class="tc"><span class="b ${a.medidas?"bg":"bgy"}">${a.medidas}</span></td>
-      <td class="tc">${a.tp==null?'<span class="mut">–</span>':esc(a.tp)}</td>
+      <td class="tc">${nivel(a.tp)?conc(a.tp):'<span class="mut">–</span>'}</td>
       <td>${sel(a.fb,"data-k='fb'")}</td>
       <td class="nt">${notaHtml(a)}</td>
       <td>${a.pos?`<span class="b ${a.pos<=3?"bg":"bgy"}">${a.pos}º</span>`:'<span class="mut">–</span>'}</td></tr>`}).join("");filtrar();pend()}
@@ -655,4 +795,5 @@ inicio();
 </body>
 </html>
 </body>
+</html>.
 </html>.
