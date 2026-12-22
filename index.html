@@ -358,7 +358,7 @@ function nvPct(v){if(v===""||v==null)return"";var p=num(v);return p<=5?3:p<=10?2
 function pqv(e){return e.pq!==undefined?e.pq:nvPct(e.tp)}
 function conc(v){return nivel(v)?["Não atende","Atende parcialmente","Atende plenamente","Supera"][v]:"–"}
 function calc(e){var hs=mine(e),t=function(k){return hs.filter(function(h){return h.tipo===k}).length},f=t("falta"),a=t("atestado"),m=t("medida"),w=S.cfg.w,sw=w[0]+w[1]+w[2]+w[3]+w[4];
-  var s=[filled(e.perf)?Math.max(0,Math.min(110,num(e.perf)))/100:0,fAbs(f),fMed(m),nivel(pqv(e))?0.8+0.1*Number(pqv(e)):0,nivel(e.fb)?0.8+0.1*Number(e.fb):0];
+  var s=[filled(e.perf)?Math.max(0,Math.min(110,num(e.perf)))/100:0,fAbs(f),fMed(m),nivel(pqv(e))&&Number(pqv(e))?0.8+0.1*Number(pqv(e)):0,nivel(e.fb)?0.8+0.1*Number(e.fb):0];
   var fin=sw?s.reduce(function(t,v,i){return t+v*w[i]},0)/sw*100:0;
   return{f:f,a:a,m:m,ready:filled(e.perf)&&(!w[3]||nivel(pqv(e)))&&(!w[4]||nivel(e.fb)),fin:fin}}
 function badge(n){return n>=100?"bgr":n>=90?"bg":"br"}
@@ -376,7 +376,7 @@ function render(){buildHM();
    .map(function(k){return"<div class='kpi'><div class='kico' style='background:"+k[3]+"'>"+k[0]+"</div><div><div class='kn'>"+k[1]+"</div><div class='kl'>"+k[2]+"</div></div></div>"}).join("");
   var q=norm($("q").value),dv=$("dp").value,h="";
   rows.forEach(function(r){var e=r.e,c=r.c,i=r.i;if(q&&norm(e.nome+" "+e.mat).indexOf(q)<0)return;if(dv&&e.depto!==dv)return;
-    h+="<tr><td class='mut'>"+(i+1)+"</td><td><b>"+esc(e.nome)+"</b>"+"<div class='mut'>"+esc(e.cargo)+" · "+esc(e.depto)+" · "+esc(e.mat)+"</div>"+(e.com?"<div class='mut'>👍 "+esc(e.com)+"</div>":"")+(e.at?"<div class='mut'>⚠️ "+esc(e.at)+"</div>":"")+(e.com||e.at?"<button class='btn bto btn-xs' data-pr='"+i+"'>🖨 Imprimir feedback</button>":"")+"</td>"
+    h+="<tr><td class='mut'>"+(i+1)+"</td><td><b>"+esc(e.nome)+"</b>"+"<div class='mut'>"+esc(e.cargo)+" · "+esc(e.depto)+" · "+esc(e.mat)+"</div>"+(e.com?"<div class='mut'>👍 "+esc(e.com)+"</div>":"")+(e.at?"<div class='mut'>⚠️ "+esc(e.at)+"</div>":"")+"<button class='btn bto btn-xs' data-mt='"+i+"'>📋 Métrica</button> "+(e.com||e.at?"<button class='btn bto btn-xs' data-pr='"+i+"'>🖨 Imprimir feedback</button>":"")+"</td>"
     +"<td><input class='fi' type='number' step='0.1' min='0' data-i='"+i+"' data-f='perf' value='"+esc(e.perf)+"'></td>"
     +"<td class='tc'><span class='b "+(c.f?"br":"bgy")+"'>"+c.f+"</span></td>"
     +"<td class='tc'><span class='b "+(c.a?"bo":"bgy")+"'>"+c.a+"</span></td>"
@@ -498,7 +498,8 @@ function init(){
     var o=$("out");o.style.display="block";o.value=l.join("\n");o.select();toast("CSV gerado abaixo da tabela. Copie e cole no Excel.")};
   $("tb").addEventListener("input",function(ev){var t=ev.target;if(!t.dataset.f)return;S.emps[+t.dataset.i][t.dataset.f]=t.value;save();render();
     var el=document.querySelector("#tb input[data-i='"+t.dataset.i+"'][data-f='"+t.dataset.f+"']");if(el){el.focus();if(el.tagName==="INPUT"){var v=el.value;el.value="";el.value=v}}});
-  $("tb").addEventListener("click",function(ev){var i=ev.target.dataset.pr;if(i===undefined)return;var e=S.emps[+i],c=calc(e);
+  $("tb").addEventListener("click",function(ev){var m=ev.target.dataset.mt;if(m!==undefined){var x=S.emps[+m],k=calc(x);return verMetrica({nome:x.nome,faltas:k.f,medidas:k.m,perf:x.perf,tp:pqv(x),fb:x.fb},S.cfg.w)}
+    var i=ev.target.dataset.pr;if(i===undefined)return;var e=S.emps[+i],c=calc(e);
     imprimir(ficha({nome:e.nome,cargo:e.cargo,depto:e.depto,mat:e.mat,faltas:c.f,atestados:c.a,medidas:c.m,perf:e.perf,tp:pqv(e),fb:e.fb,comentario:e.com,atencao:e.at},S.cfg.w,e.lider))});
   $("tEmpList").addEventListener("change",function(ev){var t=ev.target;if(t.dataset.n!==undefined){S.emps[+t.dataset.n].nome=t.value;save();render()}});
   $("tEmpList").addEventListener("click",function(ev){var x=ev.target.dataset.x;if(x!==undefined){S.emps.splice(+x,1);save();render()}});
@@ -664,12 +665,17 @@ function ligarAdmin(){
 
 /* ---------- nota ao vivo e ficha de impressão ---------- */
 function notaDe(a,W){var f=fAbs(a.faltas),tem=v=>v!==""&&v!=null,sw=W.reduce((t,v)=>t+v,0);
-  var v=[tem(a.perf)?Math.max(0,Math.min(110,num(a.perf)))/100:null,f,fMed(a.medidas),nivel(a.tp)?0.8+0.1*Number(a.tp):null,nivel(a.fb)?0.8+0.1*Number(a.fb):null];
+  var v=[tem(a.perf)?Math.max(0,Math.min(110,num(a.perf)))/100:null,f,fMed(a.medidas),nivel(a.tp)?(Number(a.tp)?0.8+0.1*Number(a.tp):0):null,nivel(a.fb)?0.8+0.1*Number(a.fb):null];
   return{v:v,fin:sw?v.reduce((t,x,i)=>t+(x||0)*W[i],0)/sw*100:0,ready:v.every((x,i)=>x!==null||!W[i]),comeco:v[0]!==null||v[4]!==null}}
 var CRIT=["Atingimento de metas","Absenteísmo (faltas)","Medidas disciplinares","Avaliação de pares (Top+)","Avaliação do superior imediato"];
+function matriz(a,W){var n=notaDe(a,W),vl=[a.perf===""||a.perf==null?"–":a.perf+"%",a.faltas,a.medidas,conc(a.tp),nivel(a.fb)?a.fb+" de 3":"–"];
+  return`<table style="margin-top:10px"><tr><th>Grupo de metas</th><th>Indicador</th><th>Peso</th><th>80%<br>Não atende</th><th>90%<br>Atende parcialmente</th><th>100%<br>Atende plenamente</th><th>110%<br>Supera</th><th>Pontos</th></tr>${[[0,"Operacional"],[4,"Comportamental"],[1,"Comportamental"],[2,"Comportamental"],[3,"Pares"]].map(([i,g])=>{var x=n.v[i],p=x==null?null:Math.round(x*100),col=p==null||p<80?-1:p>=110?3:p>=100?2:p>=90?1:0;return`<tr><td>${g}</td><td><b>${CRIT[i]}</b><br>${esc(vl[i])}</td><td>${W[i]}%</td>${[0,1,2,3].map(c=>`<td style="text-align:center"><b>${c===col?"X":""}</b></td>`).join("")}<td style="text-align:center">${x==null?"–":(x*W[i]).toFixed(2)}</td></tr>`}).join("")}<tr><td colspan="2"><b>Nota final${n.ready?"":" (parcial)"}</b></td><td><b>${W.reduce((t,v)=>t+v,0)}%</b></td><td colspan="4"></td><td style="text-align:center"><b>${n.fin.toFixed(2)}</b></td></tr></table>`}
+function verMetrica(a,W){var d=document.createElement("div");d.style.cssText="position:fixed;inset:0;z-index:999;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:14px";
+  d.innerHTML=`<div class="card" style="max-width:920px;width:100%;max-height:90vh;overflow:auto"><div class="ctit" style="margin-bottom:10px">${esc(a.nome)}</div><div class="tw">${matriz(a,W)}</div><button class="btn btg" style="margin-top:10px">Fechar</button></div>`;
+  d.onclick=function(ev){if(ev.target===d||ev.target.tagName==="BUTTON")d.remove()};document.body.appendChild(d)}
 function ficha(a,W,quem){var n=notaDe(a,W),vl=[a.perf===""||a.perf==null?"–":a.perf+"%",a.faltas,a.medidas,conc(a.tp),nivel(a.fb)?a.fb+" de 3":"–"];
   return`<div class="ficha"><h2>BrazilianFish — Feedback de Avaliação de Desempenho</h2><p><b>${esc(a.nome)}</b> · ${esc(a.cargo)} · ${esc(a.depto)} · Matrícula ${esc(a.mat)}</p>
-  <table style="margin-top:10px"><tr><th>Critério</th><th>Resultado</th><th>Peso</th></tr>${CRIT.map((c,i)=>`<tr><td>${c}</td><td>${esc(vl[i])}</td><td>${W[i]}%</td></tr>`).join("")}<tr><td><b>Nota final${n.ready?"":" (parcial)"}</b></td><td colspan="2"><b>${n.fin.toFixed(2)}</b></td></tr></table>
+  ${matriz(a,W)}
   <h3>Pontos positivos</h3><div class="cx">${esc(a.comentario)}</div><h3>Pontos de atenção</h3><div class="cx">${esc(a.atencao)}</div><h3>Plano de ação / comentários do colaborador</h3><div class="cx"></div>
   <div class="as"><div>Colaborador</div><div>${esc(quem||"Gestor")}</div></div><p style="margin-top:14px">Data: ____/____/______</p></div>`}
 function imprimir(h){var p=$("print");if(!p){p=document.createElement("div");p.id="print";document.body.appendChild(p)}p.innerHTML=h;window.print()}
@@ -739,7 +745,7 @@ async function telaAcesso(pw){
       <td class="nt">${notaHtml(a)}</td>
       <td>${a.pos?`<span class="b ${a.pos<=3?"bg":"bgy"}">${a.pos}º</span>`:'<span class="mut">–</span>'}</td></tr>`}).join("");filtrar();pend()}
   function fbNota(){var a=D.linhas[$("fbS").value];if(!a)return;var n=notaDe(a,W);
-    $("fbN").innerHTML=`<div class="kpi"><div><div class="kn">${n.fin.toFixed(2)}</div><div class="kl">Nota final ${n.ready?"":"parcial (faltam critérios) "}· ${DIRTY[a.ref]?"ainda não enviada":"salva"}</div><div class="ax-chips" style="margin-top:8px">${CRIT.map((c,i)=>`<span class="b bgy">${c}: ${n.v[i]==null?"–":Math.round(n.v[i]*100)+"%"}</span>`).join("")}</div></div></div>`}
+    $("fbN").innerHTML=`<div class="kpi"><div><div class="kn">${n.fin.toFixed(2)}</div><div class="kl">Nota final ${n.ready?"":"parcial (faltam critérios) "}· ${DIRTY[a.ref]?"ainda não enviada":"salva"}</div><div class="ax-chips" style="margin-top:8px">${CRIT.map((c,i)=>`<span class="b bgy">${c}: ${n.v[i]==null?"–":Math.round(n.v[i]*100)+"%"}</span>`).join("")}</div></div></div><div class="tw" style="margin-top:10px">${matriz(a,W)}</div>`}
   function fbAbrir(){var a=D.linhas[$("fbS").value];if(!a){$("fbN").innerHTML='<div class="mut">Nenhum colaborador liberado.</div>';$("fbOk").disabled=$("fbP").disabled=true;return}
     $("fbSel").innerHTML=sel(a.fb,"data-k='fb'");$("fbC").value=a.comentario||"";$("fbA").value=a.atencao||"";fbNota()}
   function muda(a,k,v){a[k]=v;(DIRTY[a.ref]=DIRTY[a.ref]||{})[k]=1;pend()}
