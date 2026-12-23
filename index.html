@@ -700,8 +700,8 @@ function dash(){var P=$("p-dashboard");if(!P)return;
   +card("Faltas por faixa",[["Sem faltas",0,0,"var(--gn)"],["1 a 2",1,2,"var(--au2)"],["3 a 4",3,4,"var(--og)"],["5 a 6",5,6,"var(--og)"],["Acima de 6",7,1e9,"var(--rd)"]].map(function(f){var v=cnt(function(r){return r.c.f>=f[1]&&r.c.f<=f[2]});return br(f[0],v,n,v+" · "+pc(v)+"%",f[3])}).join(""))
   +card("Medidas disciplinares",[["Nenhuma",0,0,"var(--gn)"],["1",1,1,"var(--au2)"],["2",2,2,"var(--og)"],["3 ou mais",3,1e9,"var(--rd)"]].map(function(f){var v=cnt(function(r){return r.c.m>=f[1]&&r.c.m<=f[2]});return br(f[0],v,n,v+" · "+pc(v)+"%",f[3])}).join(""))+"</div>";
  h+="<div style='margin-top:14px'>"+card("Resultado por departamento","<div class='tw db-sc'><table><thead><tr><th>Departamento</th><th class='tc'>Colaboradores</th><th class='tc'>Avaliados</th><th>Nota média</th><th class='tc'>Faltas</th><th class='tc'>Atestados</th></tr></thead><tbody>"+DL.map(function(o){return"<tr><td><b>"+esc(o.k)+"</b></td><td class='tc'>"+o.n+"</td><td class='tc'>"+Math.round(o.r/o.n*100)+"%</td><td style='min-width:150px'>"+(o.avg==null?"<span class='mut'>–</span>":"<div class='db-r' style='grid-template-columns:1fr 44px;margin:0'><div class='db-b'><i style='width:"+Math.min(100,o.avg/110*100)+"%;background:"+(o.avg>=100?"var(--gn)":o.avg>=90?"var(--au2)":"var(--rd)")+"'></i></div><b class='db-v'>"+o.avg.toFixed(1)+"</b></div>")+"</td><td class='tc'>"+o.f+"</td><td class='tc'>"+o.a+"</td></tr>"}).join("")+"</tbody></table></div>")+"</div>";
- var rk=rd.slice().sort(function(a,b){return b.c.fin-a.c.fin}),li=function(a,f){return a.length?a.map(function(r,i){return"<div class='db-li'><span class='mut'>"+(i+1)+"</span><div><b>"+esc(r.e.nome)+"</b><div class='mut'>"+esc(r.e.depto)+"</div></div>"+f(r)+"</div>"}).join(""):"<div class='mut'>Nenhuma avaliação concluída ainda.</div>"},
- nt=function(r){return"<span class='b "+badge(r.c.fin)+"'>"+r.c.fin.toFixed(2)+"</span>"};
+ var rk=R.filter(function(r){return r.c.ready||r.c.comeco}).sort(function(a,b){return b.c.fin-a.c.fin}),li=function(a,f){return a.length?a.map(function(r,i){return"<div class='db-li'><span class='mut'>"+(i+1)+"</span><div><b>"+esc(r.e.nome)+"</b><div class='mut'>"+esc(r.e.depto)+"</div></div>"+f(r)+"</div>"}).join(""):"<div class='mut'>Nenhuma avaliação concluída ainda.</div>"},
+ nt=function(r){return"<span class='b "+(r.c.ready?badge(r.c.fin):"bgy")+"'"+(r.c.ready?"":" data-tip='Nota parcial: faltam critérios'")+">"+r.c.fin.toFixed(2)+(r.c.ready?"":" · parcial")+"</span>"};
  h+="<div class='db-g' style='margin-top:14px'>"+card("Maiores notas",li(rk.slice(0,10),nt))+card("Pontos de atenção: menores notas",li(rk.slice(-10).reverse(),nt))
   +card("Mais faltas",li(R.filter(function(r){return r.c.f>0}).sort(function(a,b){return b.c.f-a.c.f}).slice(0,10),function(r){return"<span class='b br'>"+r.c.f+"</span>"}))+"</div>";
  h+="<div class='db-n' style='margin-top:14px'>O absenteísmo considera só as faltas. Os atestados aparecem apenas para consulta e não entram na nota.</div>";
@@ -812,7 +812,7 @@ async function telaAcesso(pw){
     (D.meses||[]).forEach(function(h){(H[h.ref]=H[h.ref]||[]).push(h)});
     S={hist:[],cfg:{w:W,from:per.from||"",to:per.to||""},emps:D.linhas.map(function(a){return{a:a,nome:a.nome,depto:a.depto,filial:F[a.ref]||"",perf:a.perf,pq:nivel(a.tp)?a.tp:"",fb:a.fb}})};
     window.dashRow=function(e){var a=e.a,n=notaDe(a,W),salva=!DIRTY[a.ref]&&a.ready;
-      return{e:e,h:H[a.ref]||[],c:{f:a.faltas,a:a.atestados,m:a.medidas,ready:salva||n.ready,fin:salva?Number(a.fin):n.fin}}};
+      return{e:e,h:H[a.ref]||[],c:{f:a.faltas,a:a.atestados,m:a.medidas,comeco:n.comeco,ready:salva||n.ready,fin:salva?Number(a.fin):n.fin}}};
     try{dash()}finally{S=antes;window.dashRow=null}}
   $("dbDp").onchange=painel;
   nav.onclick=function(ev){var b=ev.target.closest(".cnav");if(!b)return;if(b.id==="lx")return sair();ir(b.dataset.p)};
