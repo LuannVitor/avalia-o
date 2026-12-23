@@ -245,6 +245,7 @@ body.lock::before{display:none}
 #p-dashboard .cols i{animation:gy .7s ease both}#p-dashboard .dn,#p-dashboard .gg{animation:pop .6s ease both}
 #p-dashboard .ln polyline{stroke-dasharray:1;animation:draw 1.1s ease both}}
 @keyframes gx{from{transform:scaleX(0)}}@keyframes gy{from{transform:scaleY(0)}}@keyframes pop{from{opacity:0;transform:scale(.85)}}@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+#p-dashboard .alvo{outline:3px solid var(--au2);outline-offset:2px}
 </style>
 </head>
 <body>
@@ -632,6 +633,16 @@ async function buscar(){
  var x=ev.clientX+14,y=ev.clientY+14;if(x+t.offsetWidth>innerWidth-8)x=ev.clientX-t.offsetWidth-14;if(y+t.offsetHeight>innerHeight-8)y=ev.clientY-t.offsetHeight-14;
  t.style.left=Math.max(8,x)+"px";t.style.top=Math.max(8,y)+"px"}
  document.addEventListener("mousemove",mv);document.addEventListener("click",mv);document.addEventListener("scroll",function(){if(t)t.className=""},true)})();
+/* ---------- cartões do dashboard levam ao lugar ---------- */
+(function(){var IR={"Total de colaboradores":["colaboradores","Colaboradores por cargo"],"Filiais":[null,"Colaboradores por filial"],"Departamentos":[null,"Resultado por departamento"],"Avaliações concluídas":["resultado","Andamento do preenchimento"],"Faltas no período":[null,"Departamentos com mais faltas"]};
+ function ir(ev){var k=ev.target.closest&&ev.target.closest("#p-dashboard .kpi");if(!k)return;
+  if(ev.type==="keydown"){if(ev.key!=="Enter"&&ev.key!==" ")return;ev.preventDefault()}
+  var d=IR[k.querySelector(".kl").textContent];if(!d)return;
+  var b=d[0]&&document.querySelector('nav .cnav[data-p="'+d[0]+'"]');if(b){b.click();window.scrollTo(0,0);return}
+  var h=[].filter.call(document.querySelectorAll("#dbBody h3,#dbBody .ctit"),function(x){return x.textContent===d[1]})[0];if(!h)return;
+  var c=h.closest(".pc,.card");c.style.scrollMarginTop="110px";c.scrollIntoView({behavior:"smooth",block:"start"});
+  c.classList.add("alvo");setTimeout(function(){c.classList.remove("alvo")},1800)}
+ document.addEventListener("click",ir);document.addEventListener("keydown",ir)})();
 /* ---------- dashboard ---------- */
 function tq(t){return String(t).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/'/g,"&#39;").replace(/</g,"&lt;")}
 function dash(){var P=$("p-dashboard");if(!P)return;
@@ -648,7 +659,7 @@ function dash(){var P=$("p-dashboard");if(!P)return;
  var F={},D={};R.forEach(function(r){var f=r.e.filial||"(sem filial)";F[f]=(F[f]||0)+1;var d=r.e.depto||"(sem departamento)",o=D[d]=D[d]||{k:d,n:0,r:0,s:0,f:0,a:0,m:0};o.n++;o.f+=r.c.f;o.a+=r.c.a;o.m+=r.c.m;if(r.c.ready){o.r++;o.s+=r.c.fin}});
  var FL=Object.keys(F).map(function(k){return[k,F[k]]}).sort(function(a,b){return b[1]-a[1]}),DL=Object.keys(D).map(function(k){var o=D[k];o.avg=o.r?o.s/o.r:null;return o}).sort(function(a,b){return(b.avg==null?-1:b.avg)-(a.avg==null?-1:a.avg)});
  var K=[["👥",n,"Total de colaboradores","var(--aub)"],["🏭",FL.length,"Filiais","var(--blb)"],["🗂️",DL.length,"Departamentos","var(--gnb)"],["✅",rd.length+" ("+pc(rd.length)+"%)","Avaliações concluídas","var(--aub)"],["❌",sm("f"),"Faltas no período","var(--rdb)"]],
- h="<div class='kgrid'>"+K.map(function(k){return"<div class='kpi'><div class='kico' style='background:"+k[3]+"'>"+k[0]+"</div><div><div class='kn'>"+k[1]+"</div><div class='kl'>"+k[2]+"</div></div></div>"}).join("")+"</div>";
+ h="<div class='kgrid'>"+K.map(function(k){return"<div class='kpi' role='button' tabindex='0' data-tip='Clique para ver'><div class='kico'  style='background:"+k[3]+"'>"+k[0]+"</div><div><div class='kn'>"+k[1]+"</div><div class='kl'>"+k[2]+"</div></div></div>"}).join("")+"</div>";
  var fl=FL.map(function(x,i){return"<div data-tip='"+tq(x[0]+": "+x[1]+" colaborador(es)")+"'><i style='background:"+PAL[i%PAL.length]+"'></i><span title='"+esc(x[0])+"'>"+esc(x[0])+"</span><b>"+x[1]+"</b></div>"}).join("");
  var gp=avg==null?0:Math.min(1,avg/110),gc=avg==null?"var(--s4)":avg>=100?"var(--gn)":avg>=90?"var(--au2)":"var(--rd)";
  h+="<div class='d3'>"+pcd("Colaboradores por filial","Distribuição da base filtrada","<div class='dn-w'>"+donut(FL.map(function(x,i){return{v:x[1],c:PAL[i%PAL.length],k:x[0]}}),n,n,"TOTAL")+"<div class='dn-l'>"+fl+"</div></div>")
