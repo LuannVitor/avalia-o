@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -249,6 +250,9 @@ body.lock::before{display:none}
 #p-dashboard .db-lg span{cursor:pointer;padding:5px 9px;border-radius:8px;border:1px solid transparent;user-select:none}
 #p-dashboard .db-lg span:hover{background:var(--s2)}#p-dashboard .db-lg span[aria-pressed="true"]{border-color:var(--aubr);font-weight:700}
 #p-dashboard .db-lg span.off{opacity:.4}
+.ax-emp{margin-top:8px;padding-top:18px;border-top:1px solid var(--s3)}.ax-eg{display:grid;grid-template-columns:1fr 1fr;gap:28px}@media(max-width:820px){.ax-eg{grid-template-columns:1fr}}
+.ax-list label small{color:var(--tx3);margin-left:6px;font-size:11px}.ax-sel{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 10px;border-bottom:1px solid var(--s3);font-size:12px}
+.ax-sel .x{border:0;background:none;cursor:pointer;color:var(--rd);font-weight:800;font-size:13px}
 </style>
 </head>
 <body>
@@ -343,6 +347,11 @@ body.lock::before{display:none}
         <div style="margin-top:8px"><button type="button" class="btn bto btn-xs" id="aTodos">Marcar os visíveis</button><button type="button" class="btn bto btn-xs" id="aNenhum">Limpar seleção</button></div>
       </div>
     </div>
+    <div class="ax-emp"><label class="flbl">Colaboradores específicos <span class="b bg" id="eCnt">0 selecionado(s)</span></label>
+      <div class="mut" style="margin:0 0 10px">Para liberar só algumas pessoas, sem o setor inteiro. Pode usar junto com setores.</div>
+      <div class="ax-eg"><div><input class="fi" id="eBusca" placeholder="Buscar por nome, matrícula ou setor…" style="width:100%;margin-bottom:8px"><div class="ax-list" id="eList"></div>
+        <div style="margin-top:8px"><button type="button" class="btn bto btn-xs" id="eTodos">Marcar os visíveis</button><button type="button" class="btn bto btn-xs" id="eNenhum">Limpar seleção</button></div></div>
+      <div><label class="flbl">Selecionados</label><div class="ax-list" id="eSel"></div></div></div></div>
     <div class="ax-foot"><button class="btn bto" id="bCancEd" style="margin:0 8px 0 0;display:none">Cancelar edição</button><button class="btn btg" id="bAcesso" style="margin:0">Liberar acesso</button></div>
   </div>
   <div id="aOk"></div>
@@ -599,9 +608,10 @@ function entrada(o){return new Promise(function(ok){
     d.remove();ok(p.value)}})}
 
 /* ---------- administrador: acesso total, dados na nuvem ---------- */
+var SELE={};function nomeDe(r){var e=S.emps.filter(function(x){return ref(x)===r})[0];return e?e.nome:r}
 var PW=null,tPush=null,_save=save,_render=render,ACC=[],SEL={},ULT="",EDIT=null;
 save=function(){_save();agendar()};
-render=function(){_render();desenharSetores();axKpis();var d=$("p-dashboard");if(d&&d.classList.contains("active"))dash()};
+render=function(){_render();desenharSetores();desenharColabs();axKpis();var d=$("p-dashboard");if(d&&d.classList.contains("active"))dash()};
 function agendar(ms){clearTimeout(tPush);if(PW)tPush=setTimeout(empurrar,ms==null?1500:ms)}
 async function empurrar(){
   if(!PW)return;buildHM();var vis={},oc=[];
@@ -715,44 +725,64 @@ function axKpis(){var k=$("axK");if(!k)return;var tot=setores(),cob={};ACC.forEa
 function desenharSetores(){var l=$("aDeps");if(!l)return;var q=norm($("aBusca").value),v=setores().filter(function(d){return norm(d).indexOf(q)>-1});
   l.innerHTML=v.map(function(d){return`<label><input type="checkbox" data-d="${esc(d)}"${SEL[d]?" checked":""}> ${esc(d)}</label>`}).join("")||`<div class="mut" style="padding:12px">${setores().length?"Nenhum setor encontrado.":"Importe os colaboradores para listar os setores."}</div>`;
   var n=Object.keys(SEL).length;$("aCnt").textContent=n+" selecionado(s)"}
+function atualizarSel(){var ks=Object.keys(SELE);$("eCnt").textContent=ks.length+" selecionado(s)";
+  $("eSel").innerHTML=ks.map(function(k){return`<div class="ax-sel"><span>${esc(SELE[k])}</span><button type="button" class="x" data-er="${esc(k)}" aria-label="Remover">✕</button></div>`}).join("")||`<div class="mut" style="padding:12px">Nenhum colaborador marcado.</div>`}
+function desenharColabs(){var l=$("eList");if(!l)return;var q=norm($("eBusca").value),all=S.emps.map(function(e){return{r:ref(e),n:e.nome,d:e.depto||""}}).filter(function(x){return!q||norm(x.n+" "+x.r+" "+x.d).indexOf(q)>-1}),v=all.slice(0,120);
+  l.innerHTML=(v.map(function(x){return`<label><input type="checkbox" data-r="${esc(x.r)}"${SELE[x.r]?" checked":""}> ${esc(x.n)} <small>${esc(x.d)}</small></label>`}).join("")+(all.length>120?`<div class="mut" style="padding:8px 10px">Mostrando 120 de ${all.length}. Digite para refinar a busca.</div>`:""))||`<div class="mut" style="padding:12px">${S.emps.length?"Nenhum colaborador encontrado.":"Importe os colaboradores primeiro."}</div>`;atualizarSel()}
 function chips(L,max){var h=L.slice(0,max).map(function(x){return`<span class="b bgy">${esc(x)}</span>`}).join("");return`<div class="ax-chips">${h}${L.length>max?`<span class="b bg" title="${esc(L.slice(max).join(", "))}">+${L.length-max}</span>`:""}</div>`}
 var NP={colaboradores:"Colaboradores",ocorrencias:"Ocorrências"};
 function mostrarAcessos(L){ACC=L||[];axKpis();
-  $("lkList").innerHTML=ACC.length?`<div class="tw"><table><thead><tr><th>Pessoa</th><th>Setores liberados</th><th>Telas</th><th></th></tr></thead><tbody>${ACC.map(function(a){return`<tr><td><div class="ax-who"><div class="ax-av">${esc(ini(a.nome))}</div><div><b>${esc(a.nome)}</b><div class="mut">desde ${a.criado?new Date(a.criado).toLocaleDateString("pt-BR"):"–"}</div></div></div></td><td>${chips(a.deptos,2)}</td><td>${chips(["Avaliação"].concat(a.paginas.map(function(p){return NP[p]})),3)}</td><td style="white-space:nowrap;text-align:right"><button class="btn bto btn-xs" data-ed="${a.id}">Editar</button><button class="btn bto btn-xs" data-cv="${a.id}">Copiar convite</button><button class="btn btdk btn-xs" data-rv="${a.id}">Revogar</button></td></tr>`}).join("")}</tbody></table></div>`:`<div class="mut" style="padding:6px 0">Nenhuma pessoa liberada ainda. Preencha o formulário acima para criar o primeiro acesso.</div>`}
+  $("lkList").innerHTML=ACC.length?`<div class="tw"><table><thead><tr><th>Pessoa</th><th>Setores e colaboradores</th><th>Telas</th><th></th></tr></thead><tbody>${ACC.map(function(a){return`<tr><td><div class="ax-who"><div class="ax-av">${esc(ini(a.nome))}</div><div><b>${esc(a.nome)}</b><div class="mut">desde ${a.criado?new Date(a.criado).toLocaleDateString("pt-BR"):"–"}</div></div></div></td><td>${chips(a.deptos.concat((a.refs||[]).length?[a.refs.length+" colaborador(es)"]:[]),3)}</td><td>${chips(["Avaliação"].concat(a.paginas.map(function(p){return NP[p]})),3)}</td><td style="white-space:nowrap;text-align:right"><button class="btn bto btn-xs" data-ed="${a.id}">Editar</button><button class="btn bto btn-xs" data-cv="${a.id}">Copiar convite</button><button class="btn btdk btn-xs" data-rv="${a.id}">Revogar</button></td></tr>`}).join("")}</tbody></table></div>`:`<div class="mut" style="padding:6px 0">Nenhuma pessoa liberada ainda. Preencha o formulário acima para criar o primeiro acesso.</div>`}
 function gerarSenha(){var c="abcdefghjkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789",a=new Uint32Array(8);crypto.getRandomValues(a);return[].map.call(a,function(x){return c[x%c.length]}).join("")}
 async function criarAcesso(){
   if(!PW)return toast("Entre como administrador (recarregue a página).",1);
-  var nome=$("aNome").value.trim(),senha=$("aSenha").value,deps=Object.keys(SEL),pg=[];
+  var nome=$("aNome").value.trim(),senha=$("aSenha").value,deps=Object.keys(SEL),refs=Object.keys(SELE),pg=[];
   if($("aCol").checked)pg.push("colaboradores");if($("aOco").checked)pg.push("ocorrencias");
-  if(!nome)return toast("Informe o nome da pessoa.",1);if((!EDIT||senha)&&senha.length<6)return toast("A senha precisa de ao menos 6 caracteres.",1);if(!deps.length)return toast("Marque ao menos um setor.",1);
+  if(!nome)return toast("Informe o nome da pessoa.",1);if((!EDIT||senha)&&senha.length<6)return toast("A senha precisa de ao menos 6 caracteres.",1);if(!deps.length&&!refs.length)return toast("Marque ao menos um setor ou um colaborador.",1);
   var b=$("bAcesso");b.disabled=true;
-  try{clearTimeout(tPush);await empurrar();var ed=EDIT,r=ed?await rpc("admin_acesso_editar",{p_senha:PW,p_id:ed,p_nome:nome,p_nova:senha,p_deptos:deps,p_paginas:pg}):await rpc("admin_acesso_criar",{p_senha:PW,p_nome:nome,p_nova:senha,p_deptos:deps,p_paginas:pg});
+  try{clearTimeout(tPush);await empurrar();var ed=EDIT,r=ed?await rpc("admin_acesso_editar",{p_senha:PW,p_id:ed,p_nome:nome,p_nova:senha,p_deptos:deps,p_paginas:pg,p_refs:refs}):await rpc("admin_acesso_criar",{p_senha:PW,p_nome:nome,p_nova:senha,p_deptos:deps,p_paginas:pg,p_refs:refs});
     if(r.erro)return toast(r.erro==="repetida"?"Essa senha já é usada por outra pessoa. Escolha outra.":"Não foi possível salvar o acesso.",1);
     mostrarAcessos(r.acessos);
     if(ed){sairEdicao();return toast("Acesso de "+nome+" atualizado."+(senha?" A senha foi trocada: avise a pessoa.":""))}
-    ULT=`Olá, ${nome}! Segue seu acesso ao sistema de Avaliação de Desempenho.\n\nEndereço: ${site()}\nSenha: ${senha}\nSetor(es): ${deps.join(", ")}\n\nPor segurança, não compartilhe sua senha.`;
+    ULT=`Olá, ${nome}! Segue seu acesso ao sistema de Avaliação de Desempenho.\n\nEndereço: ${site()}\nSenha: ${senha}\n${deps.length?"Setor(es): "+deps.join(", "):""}${deps.length&&refs.length?"\n":""}${refs.length?"Colaboradores liberados: "+refs.length:""}\n\nPor segurança, não compartilhe sua senha.`;
     $("aOk").innerHTML=`<div class="ax-ok"><b>✅ Acesso liberado para ${esc(nome)}</b><div class="mut">Esta é a única vez que a senha aparece. Copie a mensagem e envie à pessoa.</div><pre>${esc(ULT)}</pre><button class="btn btg" id="aCopMsg">Copiar mensagem</button></div>`;
-    $("aNome").value="";$("aSenha").value="";SEL={};$("aCol").checked=$("aOco").checked=false;desenharSetores()}
+    $("aNome").value="";$("aSenha").value="";SEL={};SELE={};$("aCol").checked=$("aOco").checked=false;desenharSetores();desenharColabs()}
   catch(e){toast("Falha ao liberar o acesso. Verifique a conexão.",1)}finally{b.disabled=false}}
-function sairEdicao(){EDIT=null;$("aNome").value="";$("aSenha").value="";$("aSenha").placeholder="Mínimo 6 caracteres";SEL={};$("aCol").checked=$("aOco").checked=false;
-  $("aTit").textContent="Liberar novo acesso";$("bAcesso").textContent="Liberar acesso";$("bCancEd").style.display="none";desenharSetores()}
+function sairEdicao(){EDIT=null;SELE={};$("aNome").value="";$("aSenha").value="";$("aSenha").placeholder="Mínimo 6 caracteres";SEL={};$("aCol").checked=$("aOco").checked=false;
+  $("aTit").textContent="Liberar novo acesso";$("bAcesso").textContent="Liberar acesso";$("bCancEd").style.display="none";desenharSetores();desenharColabs()}
 function editarAcesso(a){EDIT=a.id;$("aOk").innerHTML="";$("aNome").value=a.nome;$("aSenha").value="";$("aSenha").placeholder="Deixe em branco para manter a senha";
-  SEL={};a.deptos.forEach(function(d){SEL[d]=1});$("aCol").checked=a.paginas.indexOf("colaboradores")>-1;$("aOco").checked=a.paginas.indexOf("ocorrencias")>-1;
-  $("aTit").textContent="Editar acesso de "+a.nome;$("bAcesso").textContent="Salvar alterações";$("bCancEd").style.display="";$("aBusca").value="";desenharSetores();
+  SEL={};a.deptos.forEach(function(d){SEL[d]=1});SELE={};(a.refs||[]).forEach(function(r){SELE[r]=nomeDe(r)});$("eBusca").value="";$("aCol").checked=a.paginas.indexOf("colaboradores")>-1;$("aOco").checked=a.paginas.indexOf("ocorrencias")>-1;
+  $("aTit").textContent="Editar acesso de "+a.nome;$("bAcesso").textContent="Salvar alterações";$("bCancEd").style.display="";$("aBusca").value="";desenharSetores();desenharColabs();
   $("aNome").scrollIntoView({behavior:"smooth",block:"center"})}
+async function baixarPlanilha(){
+  if(typeof XLSX==="undefined")return toast("Biblioteca de Excel não carregou.",1);
+  try{var L=await rpc("admin_respostas",{p_senha:PW});if(!Array.isArray(L))throw 0;
+    var M={};L.forEach(function(a){M[a.ref]=a});var vis={};
+    var linhas=S.emps.filter(function(e){var k=ref(e);if(vis[k])return false;vis[k]=1;return true}).map(function(e){var a=M[ref(e)];
+      return{"Colaborador":e.nome,"Matrícula":e.mat||"","Setor":e.depto||"","Situação":a?"Avaliado":"Pendente","Avaliado por":a?a.lider||"":"","Quando":a?new Date(a.enviado_em).toLocaleString("pt-BR",{timeZone:"America/Sao_Paulo"}):""}});
+    var wb=XLSX.utils.book_new(),ws=XLSX.utils.json_to_sheet(linhas);ws["!cols"]=[{wch:40},{wch:12},{wch:36},{wch:11},{wch:30},{wch:20}];
+    XLSX.utils.book_append_sheet(wb,ws,"Avaliações");XLSX.writeFile(wb,"avaliacoes.xlsx")}
+  catch(e){toast("Não foi possível gerar a planilha.",1)}}
 function ligarAdmin(){
+  if(!$("bXls"))document.querySelector("nav").insertAdjacentHTML("beforeend",'<button type="button" class="btn btg" id="bXls" style="margin:10px">⬇️ Baixar planilha</button>');
+  $("bXls").onclick=baixarPlanilha;
   $("bLink").onclick=function(){location.hash="acessos"};$("bAcesso").onclick=criarAcesso;$("dbDp").onchange=dash;$("bCancEd").onclick=sairEdicao;$("bSair").onclick=sair;
   $("bCopSite").onclick=function(){copiar(site(),"Endereço copiado!")};
   $("aGer").onclick=function(){$("aSenha").value=gerarSenha()};$("aBusca").oninput=desenharSetores;
   $("aDeps").onchange=function(ev){var d=ev.target.dataset.d;if(d===undefined)return;if(ev.target.checked)SEL[d]=1;else delete SEL[d];$("aCnt").textContent=Object.keys(SEL).length+" selecionado(s)"};
   $("aTodos").onclick=function(){[].forEach.call($("aDeps").querySelectorAll("input"),function(i){i.checked=true;SEL[i.dataset.d]=1});desenharSetores()};
   $("aNenhum").onclick=function(){SEL={};desenharSetores()};
+  $("eBusca").oninput=desenharColabs;
+  $("eList").onchange=function(ev){var r=ev.target.dataset.r;if(r===undefined)return;if(ev.target.checked)SELE[r]=nomeDe(r);else delete SELE[r];atualizarSel()};
+  $("eSel").onclick=function(ev){var r=ev.target.dataset.er;if(r===undefined)return;delete SELE[r];desenharColabs()};
+  $("eTodos").onclick=function(){[].forEach.call($("eList").querySelectorAll("input[data-r]"),function(i){i.checked=true;SELE[i.dataset.r]=nomeDe(i.dataset.r)});atualizarSel()};
+  $("eNenhum").onclick=function(){SELE={};desenharColabs()};
   $("aOk").onclick=function(ev){if(ev.target.id==="aCopMsg")copiar(ULT,"Mensagem copiada! Cole no WhatsApp ou e-mail.")};
   $("lkList").onclick=async function(ev){var t=ev.target.dataset,a;
     if(t.ed){editarAcesso(ACC.filter(function(x){return x.id===t.ed})[0]);return}
     if(t.cv){a=ACC.filter(function(x){return x.id===t.cv})[0];copiar(`Olá, ${a.nome}! Acesse o sistema de Avaliação de Desempenho: ${site()}\nUse a senha que o administrador informou.`,"Convite copiado!")}
     if(t.rv&&confirm("Revogar este acesso? A pessoa perde a entrada na hora.")){try{var d=await rpc("admin_acesso_revogar",{p_senha:PW,p_id:t.rv});if(!d.erro){mostrarAcessos(d.acessos);toast("Acesso revogado.")}}catch(e){toast("Falha ao revogar.",1)}}};
-  desenharSetores();axKpis()}
+  desenharSetores();desenharColabs();axKpis()}
 
 /* ---------- nota ao vivo e ficha de impressão ---------- */
 function notaDe(a,W){var f=fAbs(a.faltas),tem=v=>v!==""&&v!=null,sw=W.reduce((t,v)=>t+v,0);
@@ -896,7 +926,3 @@ inicio();
 </script>
 </body>
 </html>
-</body>
-</html>.
-</body>
-</html>.
