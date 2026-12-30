@@ -779,6 +779,13 @@ async function baixarPlanilha(){
     var wb=XLSX.utils.book_new(),ws=XLSX.utils.json_to_sheet(linhas);ws["!cols"]=[{wch:40},{wch:12},{wch:36},{wch:11},{wch:30},{wch:20},{wch:13},{wch:11}];
     XLSX.utils.book_append_sheet(wb,ws,"Avaliações");XLSX.writeFile(wb,"avaliacoes.xlsx")}
   catch(e){toast("Não foi possível gerar a planilha.",1)}}
+function lembrete(){
+  var h=new Date();h.setHours(0,0,0,0);var ini=new Date(2027,0,11),fim=new Date(2027,0,29),dias=function(d){return Math.round((d-h)/864e5)};
+  if(h>fim||$("lembFb"))return;
+  var f=dias(ini),r=dias(fim),t=f>1?"Faltam "+f+" dias para começar.":f===1?"Começa amanhã!":f===0?"Começa hoje!":r>1?"Em andamento: faltam "+r+" dias para encerrar.":r===1?"Encerra amanhã!":"Encerra hoje!";
+  var m=document.createElement("dialog");m.id="lembFb";m.style.cssText="border:0;border-top:6px solid #c9a15a;border-radius:14px;padding:22px 24px;width:min(440px,90vw);margin:auto;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.3)";
+  m.innerHTML='<h3 style="margin-bottom:8px">📅 Lembrete de feedback</h3><p>Período de realização <b>efetiva</b> do feedback com os colaboradores:<br><b>11 a 29 de janeiro</b></p><p style="font-size:18px;font-weight:800;margin:14px 0">'+t+'</p><button type="button" class="btn btg">Entendi</button>';
+  document.body.appendChild(m);m.querySelector("button").onclick=function(){m.close()};m.onclose=function(){m.remove()};m.showModal()}
 function ligarAdmin(){
   if(!$("bXls"))document.querySelector("nav").insertAdjacentHTML("beforeend",'<button type="button" class="btn btg" id="bXls" style="margin:10px">⬇️ Baixar planilha</button>');
   $("bXls").onclick=baixarPlanilha;
@@ -955,9 +962,9 @@ async function inicio(){
       pw=await entrada({titulo:"Acesso restrito",sub:"Digite a senha que você recebeu para entrar no sistema.",botao:"Entrar",rodape:"Cada acesso vê somente o que o administrador liberou.",
         validar:async function(s){var r=await rpc("av_login",{p_senha:s});if(r.tipo){tipo=r.tipo;return null}return r.erro==="bloqueado"?"Muitas tentativas. Tente novamente em 10 minutos.":"Senha incorreta."}})}
     try{localStorage.setItem("avpw",pw)}catch(e){}
-    if(tipo==="acesso")return telaAcesso(pw);
+    if(tipo==="acesso"){await telaAcesso(pw);lembrete();return}
     var d=await rpc("admin_carregar",{p_senha:pw});PW=pw;
-    document.body.classList.remove("lock");init();ligarAdmin();nuvem(d)
+    document.body.classList.remove("lock");init();ligarAdmin();nuvem(d);lembrete()
   }catch(e){document.body.classList.remove("lock");document.body.innerHTML="<p style='padding:30px'>Sem conexão com o servidor. Atualize a página.</p>"}}
 inicio();
 </script>
