@@ -950,7 +950,7 @@ async function telaAcesso(pw){
 
 /* ---------- entrada: senha única; o sistema reconhece administrador ou pessoa liberada ---------- */
 async function inicio(){
-  if(location.protocol==="file:"){init();ligarAdmin();return}
+  if(location.protocol==="file:"){init();ligarAdmin();lembrete();return}
   document.body.classList.add("lock");var pw=null,tipo=null;try{pw=localStorage.getItem("avpw")}catch(e){}
   try{
     var st=await rpc("admin_status",{});
@@ -964,7 +964,7 @@ async function inicio(){
     try{localStorage.setItem("avpw",pw)}catch(e){}
     if(tipo==="acesso"){await telaAcesso(pw);lembrete();return}
     var d=await rpc("admin_carregar",{p_senha:pw});PW=pw;
-    document.body.classList.remove("lock");init();ligarAdmin();nuvem(d);lembrete()
+    document.body.classList.remove("lock");init();ligarAdmin();lembrete();nuvem(d)
   }catch(e){document.body.classList.remove("lock");document.body.innerHTML="<p style='padding:30px'>Sem conexão com o servidor. Atualize a página.</p>"}}
 inicio();
 </script>
