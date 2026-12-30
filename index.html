@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -754,18 +753,37 @@ function editarAcesso(a){EDIT=a.id;$("aOk").innerHTML="";$("aNome").value=a.nome
   SEL={};a.deptos.forEach(function(d){SEL[d]=1});SELE={};(a.refs||[]).forEach(function(r){SELE[r]=nomeDe(r)});$("eBusca").value="";$("aCol").checked=a.paginas.indexOf("colaboradores")>-1;$("aOco").checked=a.paginas.indexOf("ocorrencias")>-1;
   $("aTit").textContent="Editar acesso de "+a.nome;$("bAcesso").textContent="Salvar alterações";$("bCancEd").style.display="";$("aBusca").value="";desenharSetores();desenharColabs();
   $("aNome").scrollIntoView({behavior:"smooth",block:"center"})}
+async function dadosAdmin(){
+  var L=await rpc("admin_respostas",{p_senha:PW});if(!Array.isArray(L))throw 0;
+  var M={},vis={};L.forEach(function(a){M[a.ref]=a});buildHM();
+  return S.emps.filter(function(e){var k=ref(e);if(vis[k])return false;vis[k]=1;return true}).map(function(e){var r=M[ref(e)]||{},x=calc(e),
+    fb=nivel(r.fb)?r.fb:e.fb,tp=pqv(e),perf=filled(r.perf)?r.perf:e.perf,
+    a={nome:e.nome,cargo:e.cargo||"",depto:e.depto||"",mat:e.mat||"",perf:perf,faltas:x.f,medidas:x.m,tp:tp,fb:fb,comentario:r.comentario||e.com||"",atencao:r.atencao||e.at||""};
+    return{a:a,r:M[ref(e)],quem:(M[ref(e)]||{}).lider||e.lider,n:notaDe(a,S.cfg.w)}})}
+async function escolherImpressao(){
+  try{var D=await dadosAdmin()}catch(e){return toast("Não foi possível carregar os feedbacks.",1)}
+  var L=D.filter(function(d){return d.a.comentario||d.a.atencao});if(!L.length)return toast("Nenhum feedback escrito ainda.",1);
+  var deps=[];L.forEach(function(d){if(deps.indexOf(d.a.depto)<0)deps.push(d.a.depto)});deps.sort();
+  var m=document.createElement("dialog");m.style.cssText="border:0;border-radius:14px;padding:22px;width:min(420px,90vw);margin:auto;box-shadow:0 20px 60px rgba(0,0,0,.3)";
+  m.innerHTML='<h3 style="margin-bottom:12px">Imprimir feedbacks</h3><label class="flbl">Setor</label><select class="fi" style="width:100%"><option value="">Todos os setores ('+L.length+')</option>'+deps.map(function(d){return'<option value="'+esc(d)+'">'+esc(d)+' ('+L.filter(function(x){return x.a.depto===d}).length+')</option>'}).join("")+'</select><div style="margin-top:16px;display:flex;gap:8px;justify-content:flex-end"><button type="button" class="btn bto">Cancelar</button><button type="button" class="btn btg">🖨 Imprimir</button></div>';
+  document.body.appendChild(m);var b=m.querySelectorAll("button"),sl=m.querySelector("select");
+  m.onclose=function(){m.remove()};b[0].onclick=function(){m.close()};
+  b[1].onclick=function(){var v=sl.value;m.close();imprimir(L.filter(function(d){return!v||d.a.depto===v}).map(function(d){return ficha(d.a,S.cfg.w,d.quem)}).join(""))};
+  m.showModal()}
 async function baixarPlanilha(){
   if(typeof XLSX==="undefined")return toast("Biblioteca de Excel não carregou.",1);
-  try{var L=await rpc("admin_respostas",{p_senha:PW});if(!Array.isArray(L))throw 0;
-    var M={};L.forEach(function(a){M[a.ref]=a});var vis={};
-    var linhas=S.emps.filter(function(e){var k=ref(e);if(vis[k])return false;vis[k]=1;return true}).map(function(e){var a=M[ref(e)];
-      return{"Colaborador":e.nome,"Matrícula":e.mat||"","Setor":e.depto||"","Situação":a?"Avaliado":"Pendente","Avaliado por":a?a.lider||"":"","Quando":a?new Date(a.enviado_em).toLocaleString("pt-BR",{timeZone:"America/Sao_Paulo"}):""}});
-    var wb=XLSX.utils.book_new(),ws=XLSX.utils.json_to_sheet(linhas);ws["!cols"]=[{wch:40},{wch:12},{wch:36},{wch:11},{wch:30},{wch:20}];
+  try{var D=await dadosAdmin();
+    var linhas=D.map(function(d){var a=d.a,n=d.n,r=d.r,v=Math.round(n.fin*100)/100;
+      return{"Colaborador":a.nome,"Matrícula":a.mat,"Setor":a.depto,"Situação":r?"Avaliado":"Pendente","Avaliado por":r?r.lider||"":"","Quando":r?new Date(r.enviado_em).toLocaleString("pt-BR",{timeZone:"America/Sao_Paulo"}):"",
+        "Nota parcial":n.comeco&&!n.ready?v:"","Nota total":n.ready?v:""}});
+    var wb=XLSX.utils.book_new(),ws=XLSX.utils.json_to_sheet(linhas);ws["!cols"]=[{wch:40},{wch:12},{wch:36},{wch:11},{wch:30},{wch:20},{wch:13},{wch:11}];
     XLSX.utils.book_append_sheet(wb,ws,"Avaliações");XLSX.writeFile(wb,"avaliacoes.xlsx")}
   catch(e){toast("Não foi possível gerar a planilha.",1)}}
 function ligarAdmin(){
   if(!$("bXls"))document.querySelector("nav").insertAdjacentHTML("beforeend",'<button type="button" class="btn btg" id="bXls" style="margin:10px">⬇️ Baixar planilha</button>');
   $("bXls").onclick=baixarPlanilha;
+  if(!$("bFbs"))$("bXls").insertAdjacentHTML("afterend",'<button type="button" class="btn bto" id="bFbs" style="margin:10px">🖨 Imprimir feedbacks</button>');
+  $("bFbs").onclick=escolherImpressao;
   $("bLink").onclick=function(){location.hash="acessos"};$("bAcesso").onclick=criarAcesso;$("dbDp").onchange=dash;$("bCancEd").onclick=sairEdicao;$("bSair").onclick=sair;
   $("bCopSite").onclick=function(){copiar(site(),"Endereço copiado!")};
   $("aGer").onclick=function(){$("aSenha").value=gerarSenha()};$("aBusca").oninput=desenharSetores;
@@ -819,7 +837,7 @@ async function telaAcesso(pw){
     <div class="card"><div class="flts"><div><label class="flbl">Buscar</label><input class="fi" id="lq" placeholder="Nome ou matrícula"></div>
       <div${deps.length>1?"":' style="display:none"'}><label class="flbl">Departamento</label><select id="ldp"><option value="">Todos</option>${deps.map(d=>`<option>${esc(d)}</option>`).join("")}</select></div></div>
       ${tab(["#","Colaborador"].concat(H.map((h,i)=>h+" ("+W[i]+"%)").flatMap((t,i)=>i===1?[t,"Atestado (não conta)"]:[t]),["Nota final","Posição"]),"ltb")}</div></div>
-    <div class="page" id="p-feedback"><div class="pghdr"><div><h1>Feedback</h1><div class="sub">Escreva o retorno de cada colaborador. Ao salvar, ele vai para o resultado final.</div></div><div class="acts"><button class="btn bto" id="fbAll">🖨 Imprimir todos com feedback</button></div></div>
+    <div class="page" id="p-feedback"><div class="pghdr"><div><h1>Feedback</h1><div class="sub">Escreva o retorno de cada colaborador. Ao salvar, ele vai para o resultado final.</div></div><div class="acts"><select id="fbDp" class="fi" aria-label="Setor para imprimir"><option value="">Todos os setores</option>${deps.map(d=>`<option>${esc(d)}</option>`).join("")}</select><button class="btn bto" id="fbAll">🖨 Imprimir todos com feedback</button></div></div>
       <div class="card"><label class="flbl">Colaborador</label><select id="fbS" style="width:100%;margin-bottom:14px">${D.linhas.map((a,i)=>`<option value="${i}">${esc(a.nome)} — ${esc(a.depto)}</option>`).join("")}</select>
       <div id="fbN" style="margin-bottom:14px"></div>
       <label class="flbl">Avaliação do superior imediato</label><div id="fbSel" style="margin-bottom:14px"></div>
@@ -887,7 +905,7 @@ async function telaAcesso(pw){
   $("p-feedback").addEventListener("input",function(ev){var t=ev.target,a=D.linhas[$("fbS").value];if(!a||!t.dataset.k)return;muda(a,t.dataset.k,t.value);fbNota();
     var r=$("ltb").querySelector('tr[data-i="'+$("fbS").value+'"]');r.querySelector(".nt").innerHTML=notaHtml(a);if(t.dataset.k==="fb")r.querySelector("select").value=t.value});
   $("fbP").onclick=function(){imprimir(ficha(D.linhas[$("fbS").value],W,D.nome))};
-  $("fbAll").onclick=function(){var l=D.linhas.filter(a=>a.comentario||a.atencao);if(!l.length)return toast("Nenhum feedback escrito ainda.",1);imprimir(l.map(a=>ficha(a,W,D.nome)).join(""))};
+  $("fbAll").onclick=function(){var v=$("fbDp").value,l=D.linhas.filter(a=>(a.comentario||a.atencao)&&(!v||a.depto===v));if(!l.length)return toast("Nenhum feedback escrito ainda.",1);imprimir(l.map(a=>ficha(a,W,D.nome)).join(""))};
   $("le").onclick=$("fbOk").onclick=enviar;
   var cs=cfgP.querySelector("style"),tw=cfgP.querySelector(".tw");tw.querySelectorAll("input").forEach(i=>i.replaceWith(W[+i.id.slice(1)]+"%"));
   [W[0],W[4]+W[1]+W[2],W[3]].forEach((v,i)=>tw.querySelector("#g"+i).textContent=v+"%");tw.querySelectorAll("[id]").forEach(x=>x.removeAttribute("id"));$("rgV").append(cs,tw);
